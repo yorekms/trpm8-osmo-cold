@@ -85,6 +85,39 @@
             <div class="val" id="mEvapPot">—</div>
             <div class="hint" id="mWind">Wind: —</div>
           </div>
+          <div class="metric-box" style="border-color:rgba(56,189,248,0.45);">
+            <div class="label">TRPM8 T<sub>eff,M8</sub></div>
+            <div class="val" id="mTeffM8" style="color:#38bdf8;">—</div>
+            <div class="hint" id="mFeelsDiff">vs. Feels Like: —</div>
+          </div>
+          <div class="metric-box">
+            <div class="label">Barometric P<sub>b</sub> / D<sub>v</sub></div>
+            <div class="val" id="mBaroPb">—</div>
+            <div class="hint" id="mElevDv">Elev / D<sub>v</sub>: —</div>
+          </div>
+          <div class="metric-box">
+            <div class="label">SG +ΔOsm<sub>SG</sub></div>
+            <div class="val" id="mDeltaOsm" style="color:#34d399;">—</div>
+            <div class="hint" id="mPhiOsm">Osm share: —</div>
+          </div>
+          <div class="metric-box">
+            <div class="label">Cold Qualia Mode</div>
+            <div class="val" id="mQualiaShort" style="font-size:0.86rem;">—</div>
+            <div class="hint" id="mCondBridge">Wet bridge w: —</div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:10px;margin-bottom:0;">
+          <div class="field-head">
+            <span>Appalachian Transect Quick-Presets (Appendix A)</span>
+            <span class="subtext" style="margin:0;">Test offline or override</span>
+          </div>
+          <div class="segmented" id="segAppPreset">
+            <button type="button" class="chip" data-val="valley">Valley 52% RH</button>
+            <button type="button" class="chip" data-val="climb">Uphill Climb</button>
+            <button type="button" class="chip" data-val="bald">1.75 km Dry Bald</button>
+            <button type="button" class="chip" data-val="wet_trees">99% RH Wet Trees</button>
+          </div>
         </div>
       </div>
 
@@ -208,11 +241,12 @@
             </div>
           </div>
           <div class="field">
-            <div class="field-head"><span>Activity</span></div>
+            <div class="field-head"><span>Activity / Slope Exertion</span></div>
             <div class="segmented" id="segActivity">
-              <button type="button" class="chip active" data-val="resting">Resting</button>
-              <button type="button" class="chip" data-val="walking">Walking</button>
-              <button type="button" class="chip" data-val="active">Exercising</button>
+              <button type="button" class="chip active" data-val="resting">Rest</button>
+              <button type="button" class="chip" data-val="walking">Walk</button>
+              <button type="button" class="chip" data-val="climb">Uphill</button>
+              <button type="button" class="chip" data-val="descent">Downhill</button>
             </div>
           </div>
         </div>

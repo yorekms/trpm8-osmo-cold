@@ -245,6 +245,8 @@ function getCurrentPsychrometrics() {
   const isIndoors = getSegmentedVal("segLocation") === "indoors";
   const indoorTempC = parseFloat($("rngIndoorTemp").value);
   const hasHumidifier = getSegmentedVal("segHumidifier") === "yes";
+  const activityMode = liveWeather.presetActOverride || getSegmentedVal("segActivity") || "resting";
+  const wetMode = getSegmentedVal("segPhysWet") || "no";
   return computeLocalPsychrometrics({
     outdoorTempC: liveWeather.outdoorTempC,
     outdoorRhPct: liveWeather.outdoorRhPct,
@@ -252,7 +254,65 @@ function getCurrentPsychrometrics() {
     isIndoors,
     indoorTempC,
     hasHumidifier,
+    windKmh: liveWeather.windKmh ?? 1.8,
+    pressureHpa: liveWeather.pressureHpa ?? 1013.25,
+    activityMode,
+    wetMode,
+    qRadWm2: liveWeather.qRadWm2 ?? 0.0,
   });
+}
+
+function applyAppalachianPreset(key) {
+  const presets = {
+    valley: {
+      label: "Appalachian Trailhead (300 m)",
+      t: 15.0, rh: 52, windKmh: 2.16, pHpa: 977.7, act: "walking", actOverride: null, wet: "no", wetSlider: 1, qRad: 15,
+    },
+    climb: {
+      label: "Steep Sub-Canopy Climb (1,050 m)",
+      t: 13.5, rh: 78, windKmh: 1.80, pHpa: 893.2, act: "climb", actOverride: null, wet: "no", wetSlider: 3, qRad: 12,
+    },
+    bald: {
+      label: "Exposed Windy Dry Bald (1,750 m)",
+      t: 10.5, rh: 30, windKmh: 22.32, pHpa: 819.9, act: "climb", actOverride: "ridge", wet: "no", wetSlider: 2, qRad: 45,
+    },
+    wet_trees: {
+      label: "Sub-Canopy Mist Descent (900 m)",
+      t: 11.5, rh: 99, windKmh: 1.44, pHpa: 909.7, act: "descent", actOverride: null, wet: "rain", wetSlider: 9, qRad: 0,
+    },
+  };
+  const pr = presets[key];
+  if (!pr) return;
+  const gamma = Math.log(pr.rh / 100) + (17.625 * pr.t) / (pr.t + 243.04);
+  const tdp = (243.04 * gamma) / (17.625 - gamma);
+
+  liveWeather = {
+    fetchedAt: new Date().toISOString(),
+    locationLabel: pr.label,
+    coarseLat: 38.0,
+    coarseLon: -78.8,
+    outdoorTempC: pr.t,
+    outdoorRhPct: pr.rh,
+    outdoorDewPointC: tdp,
+    apparentTempC: null,
+    windKmh: pr.windKmh,
+    pressureHpa: pr.pHpa,
+    presetActOverride: pr.actOverride,
+    qRadWm2: pr.qRad,
+  };
+
+  // Switch location to Outdoors and update activity & wetness chips
+  $("segLocation")?.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.val === "outside"));
+  $("indoorControls")?.classList.add("hidden");
+  $("segActivity")?.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.val === pr.act));
+  $("segPhysWet")?.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.val === pr.wet));
+  if ($("rngWetness")) {
+    $("rngWetness").value = String(pr.wetSlider);
+    $("valWetness").textContent = `${pr.wetSlider} / 10`;
+  }
+  $("weatherStatus").textContent = `Preset · ${pr.label}`;
+  updatePsychrometricDisplay();
+  showToast(`Loaded ${pr.label}`);
 }
 
 function updatePsychrometricDisplay() {
@@ -275,9 +335,35 @@ function updatePsychrometricDisplay() {
     liveWeather.windKmh != null
       ? store.tempUnit === "F"
         ? `${(liveWeather.windKmh * 0.621371).toFixed(1)} mph`
-        : `${liveWeather.windKmh} km/h`
+        : `${Number(liveWeather.windKmh).toFixed(1)} km/h`
       : "—";
   $("mWind").textContent = `Wind: ${windStr}`;
+
+  if ($("mTeffM8")) {
+    $("mTeffM8").textContent = fmtTempShort(psych.teffM8C, 1);
+    const metRef = Number.isFinite(liveWeather?.apparentTempC) && getSegmentedVal("segLocation") !== "indoors"
+      ? liveWeather.apparentTempC
+      : psych.steadmanAtC;
+    $("mFeelsDiff").textContent = `AT: ${fmtTempShort(metRef, 1)} (${fmtDeltaTemp(psych.teffM8C - metRef, 1)})`;
+    $("mBaroPb").textContent = `${psych.pbKPa.toFixed(1)} kPa`;
+    $("mElevDv").textContent = `~${psych.estElevM}m · Dᵥ ${psych.dvRatio.toFixed(2)}×`;
+    $("mDeltaOsm").textContent = `+${psych.deltaOsmSg.toFixed(1)} mOsm`;
+    $("mPhiOsm").textContent = `Osm share: ${psych.phiOsmPct.toFixed(0)}%`;
+    const shortQ = psych.qualiaLabel.includes("Clammy")
+      ? "Clammy Wet-Cold"
+      : psych.qualiaLabel.includes("Crisp")
+      ? "Crisp Dry-Osmotic"
+      : psych.qualiaLabel.includes("Convective")
+      ? "Convective Cold"
+      : "Warm / Quiet";
+    $("mQualiaShort").textContent = shortQ;
+    $("mQualiaShort").style.color = shortQ.includes("Clammy")
+      ? "#f87171"
+      : shortQ.includes("Crisp")
+      ? "#38bdf8"
+      : "#34d399";
+    $("mCondBridge").textContent = `Wet bridge w: ${psych.wCond.toFixed(2)}`;
+  }
 }
 
 // ==================== UI HELPERS ====================
@@ -466,6 +552,13 @@ function logCheckin() {
     localVpdKPa: psych ? psych.localVpdKPa : null,
     surfaceVpdKPa: psych ? psych.surfaceVpdKPa : null,
     evapCoolingPotentialC: psych ? psych.evapCoolingPotentialC : null,
+    teffM8C: psych ? psych.teffM8C : null,
+    steadmanAtC: psych ? psych.steadmanAtC : null,
+    deltaOsmSg: psych ? psych.deltaOsmSg : null,
+    phiOsmPct: psych ? psych.phiOsmPct : null,
+    wCond: psych ? psych.wCond : null,
+    dvRatio: psych ? psych.dvRatio : null,
+    qualiaLabel: psych ? psych.qualiaLabel : null,
     thermalRating: parseFloat($("rngThermal").value),
     drySkinRating: parseInt($("rngDrySkin").value, 10),
     dryEyesRating: parseInt($("rngDryEyes").value, 10),
@@ -861,8 +954,9 @@ function init() {
   $("rngDrySkin").addEventListener("input", (e) => ($("valDrySkin").textContent = `${e.target.value} / 10`));
   $("rngDryEyes").addEventListener("input", (e) => ($("valDryEyes").textContent = `${e.target.value} / 10`));
   $("rngWetness").addEventListener("input", (e) => ($("valWetness").textContent = `${e.target.value} / 10`));
-  wireSegmented("segPhysWet");
+  wireSegmented("segPhysWet", () => updatePsychrometricDisplay());
   wireMultiSelect("segAutonomic");
+  wireSegmented("segAppPreset", (val) => applyAppalachianPreset(val));
 
   // Water controls
   wireSegmented("segWaterVol", (val) => {
@@ -872,7 +966,10 @@ function init() {
   wireSegmented("segWaterTemp");
   wireSegmented("segWaterType");
   wireSegmented("segClothing");
-  wireSegmented("segActivity");
+  wireSegmented("segActivity", () => {
+    if (liveWeather) liveWeather.presetActOverride = null;
+    updatePsychrometricDisplay();
+  });
   $("btnLogCheckin").addEventListener("click", logCheckin);
 
   // Trials navigation

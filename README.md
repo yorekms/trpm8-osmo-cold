@@ -1,12 +1,12 @@
-# Electro-Metabolic Oscillator Model of Cutaneous TRPM8 Osmosensation & Cold Coding (v2.5)
+# Electro-Metabolic Oscillator Model of Cutaneous TRPM8 Osmosensation & Cold Coding (v2.6)
 
-Open-source computational biophysics, peripheral C-fiber microenvironment modeling, OpenMM/PROPKA cryo-EM electrostatics, cryo-EM/AlphaFold molecular kill-switches, human-genetics modeling, and psychrometric mobile-application suite accompanying:
+Open-source computational biophysics, peripheral C-fiber microenvironment modeling, OpenMM/PROPKA cryo-EM electrostatics, cryo-EM/AlphaFold molecular kill-switches, human-genetics modeling, and barometric/condensation psychrometric mobile-application suite accompanying:
 
-> **Yorek MS (2026).** *An Electro-Metabolic Relaxation Oscillator Model of Peripheral TRPM8 Osmosensation and Cold Coding: Human Genetic, Mitochondrial, and Neurovascular Predictions* (Open Chapter-Scale Preprint v2.5 • 9 Figures • 9 Tables • 205 Peer-Reviewed Citations).
+> **Yorek MS (2026).** *An Electro-Metabolic Relaxation Oscillator Model of Peripheral TRPM8 Osmosensation and Cold Coding: Human Genetic, Mitochondrial, and Neurovascular Predictions* (Open Chapter-Scale Preprint v2.6 • 10 Figures • 10 Tables • Appendix A • 216 Peer-Reviewed Citations).
 
-- **Live Interactive Portal & 16-Preset ODE Cockpit:** https://yorekms.github.io/trpm8-osmo-cold/
-- **Open Preprint PDF (v2.5):** https://yorekms.github.io/trpm8-osmo-cold/assets/TRPM8_Electro_Metabolic_Oscillator_Preprint_Yorek.pdf
-- **Companion Dew-Point Local VPD & N-of-1 Psychophysics Web App:** https://yorekms.github.io/trpm8-osmo-cold/app/index.html
+- **Live Interactive Portal, 18-Preset ODE Cockpit & Live $T_{\text{eff,M8}}$ Calculator:** https://yorekms.github.io/trpm8-osmo-cold/
+- **Open Preprint PDF (v2.6):** https://yorekms.github.io/trpm8-osmo-cold/assets/TRPM8_Electro_Metabolic_Oscillator_Preprint_Yorek.pdf
+- **Companion Dew-Point Local VPD, $T_{\text{eff,M8}}$ & N-of-1 Psychophysics Web App:** https://yorekms.github.io/trpm8-osmo-cold/app/index.html
 
 Built around a **100% independent, reproducible Human-Behavior-First → Molecular-Specialization** research program uniting:
 - **Classical & corneal cold-fiber electrophysiology (1935–2019):** Endogenous $\text{Ca}^{2+}$-controlled oscillating inward currents, $\text{CO}_2$/acidosis inhibition, metabolic sensitivity, biphasic menthol paradox, and James A. Brock's guinea-pig and mouse corneal nerve-terminal impulse (NTI) corpus proving chronic terminal depolarization ($\ge -40\text{ mV}$) and mitochondria-packed TRPM8+ complex bulbar endings.
@@ -14,6 +14,7 @@ Built around a **100% independent, reproducible Human-Behavior-First → Molecul
 - **Full 6-paradigm dialectical rebuttals, 6-ODE rival benchmarks & empirical OpenMM/PROPKA $\text{p}K_a$ electrostatics (v2.4):** Complete dialectical steelmanning and quantitative rebuttals of the six rival paradigms (**Table 5**), head-to-head 6-ODE comparisons against linear PMCA $\text{H}^+$ import, $\text{Ca}^{2+}$-PLC$\delta$ $\text{PI(4,5)P}_2$ depletion, and pure $\text{Ca}_\text{v}3.2/I_h$ pacing (**Figure 7**), and empirical `PDBFixer` + **OpenMM 8.1** Amber14/OBC2 + **PROPKA 3.5** $\text{p}K_a$ & tetrameric Wyman proton-linkage analysis across **11 experimental cryo-EM TRPM8 conformations** (`8BDC`, `9P8Y`, `9ZCU`, `9ZF0`, `9PB5`, `9ZCV`, `9VJN`, `8E4L`, `9VJR`, `9VJQ`, `9VNA`) and **human TMBIM5** (`AF-Q9H3K2`) (**Figure 8**, **Tables 6–7**)—showing `His667` upshifts to $\text{p}K_a = 7.05$ in desensitized TRPM8 (matching $\text{pH}_{1/2} = 7.13$), menthol depresses `His845` $\text{p}K_a$ to `3.22–4.23`, and `TMBIM5 Asp294–Asp325` splits into a $\text{p}K_a = 4.84 / 9.60$ carboxyl proton cannon.
 
 - **Healthy vs. diseased peripheral unmyelinated C-fiber microenvironment (v2.5):** Cylindrical cable scaling ($R_{\text{in}} = 1.2\text{–}4.8\text{ G}\Omega$, `<0.1 fL` varicosity cytosolic shells) and a 7-state ODE (`analysis/trpm8_cfiber_microenvironment.py`, **Figure 9**, **Table 9**) contrasting healthy Remak Schwann LKB1/lactate support and ~65.1% human keratinocyte tunneling/Cx43 ensheathment against neuropathic 20 nm cleft $[\text{K}^+]_{\text{sp}}$ / $[\text{Na}^+]_i$ pump rundown, pre-degenerative $>1.5\,\mu\text{m}$ mitochondrial axonal swellings, and $267\times$ higher matrix $\text{Ca}^{2+}$ overload in active diabetic TRPM8+ vs. silent TRPV1+ C-fibers.
+- **Appendix A — Barometric psychrometrics, dew-point condensation bridging & TRPM8 Neuro-Effective Temperature $T_{\text{eff,M8}}$ (v2.6):** Couples hypobaric vapor diffusivity & Lewis evaporation ($D_v \propto P_0/P_b$; Nishi & Gagge, 1977), $24\times$ liquid-water thermal-bridge insulation collapse (Havenith et al., 2008), and concentric uphill vs. eccentric downhill exertional perfusion hysteresis (Minetti et al., 2002) directly to the canonical 5-ODE TRPM8 oscillator (`analysis/trpm8_appalachian_transect_teff.py`, **Figure 10**, **Table 10**, **Equations A1–A3**)—resolving the Appalachian treeline-to-wet-canopy perceptual divergence where commercial "Feels Like" / Wind Chill indices fail by $4.6\text{–}10.5\,^\circ\text{C}$.
 
 ---
 
@@ -67,5 +68,6 @@ uv run analysis/power_and_simulation.py           # Figure 6 (Monte Carlo psychr
 uv run analysis/trpm8_rival_rebuttals_ode.py      # Figure 7 (6-ODE rival models & TRPM8 H845Q / TMBIM5 D294R-D325R mutants)
 uv run analysis/trpm8_propka_openmm_pka.py --plot-only  # Figure 8 from cached JSON (omit --plot-only for full OpenMM relaxation)
 uv run analysis/trpm8_cfiber_microenvironment.py  # Figure 9 (7-ODE healthy vs. diseased C-fiber cleft & swelling model)
+uv run analysis/trpm8_appalachian_transect_teff.py # Figure 10 & Table 10 (Appendix A Appalachian transect & Teff,M8)
 uv run analysis/analyze_ema_export.py --demo      # Popperian EMA analysis pipeline
 ```

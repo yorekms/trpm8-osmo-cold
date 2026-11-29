@@ -1,4 +1,4 @@
-const CACHE_NAME = "trpm8-study-v3";
+const CACHE_NAME = "trpm8-study-v4";
 const ASSETS = [
   "./",
   "./index.html",
