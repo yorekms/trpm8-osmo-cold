@@ -1,0 +1,10 @@
+regime,n_bursts,peak_ca_nM,tail_amp_nM,min_pH,mean_cm,peak_K_sp_mM,peak_Na_i_mM,pred_varicosity_um
+Healthy_Ensheathed,3,476.4,260.9,6.89,3.01,5.21,14.1,1.02
+Barrier_Breach_Only,4,516.1,222.8,6.88,4.1,5.27,14.2,1.1
+Early_Remak_Irritable,0,682.4,0.0,7.02,5.32,6.27,19.2,1.49
+Severe_Swelling_DPN,0,809.6,0.0,7.07,5.21,7.26,20.5,1.52
+Ouabain_Pump_Block,1,639.8,0.0,6.85,4.74,7.08,21.2,1.47
+Diabetic_TRPM8_CFiber,0,713.1,0.0,7.03,5.35,6.43,19.5,1.51
+Diabetic_TRPV1_CFiber,0,95.1,0.0,7.3,0.02,4.5,13.9,1.02
+Diabetic_TRPM8_MCUKO,0,882.0,0.0,7.29,0.16,6.53,18.1,1.18
+Diabetic_TRPM8_LactateRescue,1,470.8,0.0,6.9,1.46,5.25,14.3,1.03
