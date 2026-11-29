@@ -494,58 +494,66 @@ def _render_eq_block(lines: list[tuple[str, str]], out_path: Path, figsize: tupl
     """Render clean 300-DPI STIX display equations with right-aligned equation numbers."""
     plt.rcParams["mathtext.fontset"] = "stix"
     plt.rcParams["font.family"] = "STIXGeneral"
-    fig, ax = plt.subplots(figsize=figsize, dpi=300, facecolor="white")
+    fig, ax = plt.subplots(figsize=figsize, dpi=350, facecolor="white")
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
     n = len(lines)
-    ys = np.linspace(0.78, 0.22, n) if n > 1 else [0.5]
-    for y, (eq, num) in zip(ys, lines):
-        ax.text(0.47, y, eq, ha="center", va="center", fontsize=14.5, color="#0f172a")
-        ax.text(0.96, y, num, ha="right", va="center", fontsize=12.5, color="#475569")
-    fig.subplots_adjust(left=0.01, right=0.99, top=0.98, bottom=0.02)
-    fig.savefig(out_path, dpi=300, facecolor="white")
+    ys = ([0.50] if n == 1 else ([0.74, 0.26] if n == 2 else np.linspace(0.81, 0.19, n)))
+    for y, item in zip(ys, lines):
+        eq, num = item[0], item[1]
+        fs = item[2] if len(item) > 2 else 10.4
+        ax.text(0.465, y, eq, ha="center", va="center", fontsize=fs, color="#0f172a")
+        ax.text(0.985, y, num, ha="right", va="center", fontsize=10.2, color="#334155")
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.98, bottom=0.02)
+    fig.savefig(out_path, dpi=350, facecolor="white")
     plt.close(fig)
     return out_path
 
 
 def build_equation_blocks() -> list[Path]:
-    """Build 300-DPI STIX display-equation blocks (Eqs. 1–7) for Google Docs import."""
+    """Build 350-DPI 6.50-in (468 pt, 1:1 US Letter) STIX display-equation blocks (Eqs. 1–9)."""
     p_eq1 = _render_eq_block(
         [
-            (r"$P_{\mathrm{open}}(V,\ T,\ \mathrm{Osm},\ \mathrm{pH}_i)\ =\ \left[\,1 + \exp\!\left(\dfrac{\Delta G_{\mathrm{total}}}{RT}\right)\right]^{-1}$", "(1)"),
-            (r"$\Delta G_{\mathrm{total}}\ =\ \Delta H(T) - T\Delta S(T) - zFV + \Delta G_{\mathrm{osm}}(\mathrm{Osm}_{\mathrm{ext}} - \mathrm{Osm}_{\mathrm{int}}) + \Delta G_{\mathrm{tens}}(\gamma) + \Delta G_{\mathrm{H}^+}(\mathrm{pH}_i)$", "(2)"),
+            (r"$P_{\mathrm{open}}(V,\ T,\ \mathrm{Osm},\ \mathrm{pH}_i)\ =\ \left[\,1 + \exp\!\left(\dfrac{\Delta G_{\mathrm{total}}}{RT}\right)\right]^{-1}$", "(1)", 10.6),
+            (r"$\Delta G_{\mathrm{total}}\ =\ \Delta H(T) - T\Delta S(T) - zFV + \Delta G_{\mathrm{osm}}(\mathrm{Osm}_{\mathrm{ext}} - \mathrm{Osm}_{\mathrm{int}}) + \Delta G_{\mathrm{tens}}(\gamma) + \Delta G_{\mathrm{H}^+}(\mathrm{pH}_i)$", "(2)", 9.8),
         ],
         OUT_DIR / "eq_block1_thermodynamics.png",
-        figsize=(10.2, 1.55),
+        figsize=(6.50, 1.05),
     )
     p_eq2 = _render_eq_block(
         [
-            (r"$c_{\mathrm{osm}}\ =\ -\dfrac{\ln(a_w)}{M_w}, \qquad \Pi\ =\ -\dfrac{RT}{\bar{V}_w}\ln(a_w) \qquad \left(M_w = 0.018015\ \mathrm{kg\,mol}^{-1}\right)$", "(3)"),
-            (r"$\Delta c_{\mathrm{osm,SG}}\ \approx\ -\dfrac{\Delta a_{w,\mathrm{SG}}}{M_w\,a_{w,0}}\ =\ -\dfrac{(1 - S_{\mathrm{SC}})\,\Delta a_{w,\mathrm{surf}}}{M_w\,a_{w,0}}, \qquad \left(\dfrac{dc_{\mathrm{osm}}}{da_w}\right)_{\!a_{w,0}} =\ -55.8\ \mathrm{Osm\,kg}^{-1}$", "(4)"),
+            (r"$c_{\mathrm{osm}}\ =\ -\dfrac{\ln(a_w)}{M_w}, \qquad \Pi\ =\ -\dfrac{RT}{\bar{V}_w}\ln(a_w) \qquad \left(M_w = 0.018015\ \mathrm{kg\,mol}^{-1}\right)$", "(3)", 10.5),
+            (r"$\Delta c_{\mathrm{osm,SG}}\ \approx\ -\dfrac{\Delta a_{w,\mathrm{SG}}}{M_w\,a_{w,0}}\ =\ -\dfrac{(1 - S_{\mathrm{SC}})\,\Delta a_{w,\mathrm{surf}}}{M_w\,a_{w,0}}, \qquad \left(\dfrac{dc_{\mathrm{osm}}}{da_w}\right)_{\!a_{w,0}} =\ -55.8\ \mathrm{Osm\,kg}^{-1}$", "(4)", 10.0),
         ],
         OUT_DIR / "eq_block2_water_activity.png",
-        figsize=(10.2, 1.65),
+        figsize=(6.50, 1.12),
     )
     p_eq3 = _render_eq_block(
         [
-            (r"$C_m\,\dfrac{dV}{dt}\ =\ -k\,\left[\,I_{\mathrm{TRPM8}}(V, T, \mathrm{Osm}, s_{\mathrm{pH}}) + I_{\mathrm{Na_v1.8}}(V) + I_{\mathrm{Ca_L}}(V, c) + I_L(V, c)\,\right]$", "(5)"),
-            (r"$\dfrac{dc}{dt}\ =\ k\,\left[\,J_{\mathrm{in,M8}} + J_{\mathrm{in,CaL}} - J_{\mathrm{PMCA}}(c) - J_{\mathrm{MCU}}(c, \Psi_m) + J_{\mathrm{m,out}}(c_m)\,\right]$", "(6)"),
-            (r"$\dfrac{d(\Delta[\mathrm{H}^+]_i)}{dt}\ =\ k\left(\alpha_H J_{\mathrm{MCU}}(c, \Psi_m) - \dfrac{\Delta[\mathrm{H}^+]_i}{\tau_H}\right), \qquad \dfrac{ds_{\mathrm{pH}}}{dt}\ =\ k\,\dfrac{s_\infty([\mathrm{H}^+]_i) - s_{\mathrm{pH}}}{\tau_s}$", "(7)"),
+            (r"$C_m\,\dfrac{dV}{dt}\ =\ -k\,\left[\,I_{\mathrm{TRPM8}}(V, T, \mathrm{Osm}, s_{\mathrm{pH}}) + I_{\mathrm{Na_v1.8}}(V) + I_{\mathrm{Ca_L}}(V, c) + I_L(V, c)\,\right]$", "(5)", 10.3),
+            (r"$\dfrac{dc}{dt}\ =\ k\,\left[\,J_{\mathrm{in,M8}} + J_{\mathrm{in,CaL}} - J_{\mathrm{PMCA}}(c) - J_{\mathrm{MCU}}(c, \Psi_m) + J_{\mathrm{m,out}}(c_m)\,\right]$", "(6)", 10.3),
+            (r"$\dfrac{d(\Delta[\mathrm{H}^+]_i)}{dt}\ =\ k\left(\alpha_H J_{\mathrm{MCU}}(c, \Psi_m) - \dfrac{\Delta[\mathrm{H}^+]_i}{\tau_H}\right), \qquad \dfrac{ds_{\mathrm{pH}}}{dt}\ =\ k\,\dfrac{s_\infty([\mathrm{H}^+]_i) - s_{\mathrm{pH}}}{\tau_s}$", "(7)", 10.2),
         ],
         OUT_DIR / "eq_block3_ode_system.png",
-        figsize=(10.2, 2.35),
+        figsize=(6.50, 1.62),
     )
     p_eq4 = _render_eq_block(
         [
-            (r"$K_{\mathrm{app}}(\mathrm{pH}_i)\ =\ K_0\left(\dfrac{1 + 10^{\mathrm{p}K_a^{\mathrm{O}} - \mathrm{pH}_i}}{1 + 10^{\mathrm{p}K_a^{\mathrm{D}} - \mathrm{pH}_i}}\right)^{\!4}, \qquad \Delta\Delta G_{\mathrm{tet}}(\mathrm{pH}_i)\ =\ -4RT\ln\!\left(\dfrac{1 + 10^{\mathrm{p}K_a^{\mathrm{D}} - \mathrm{pH}_i}}{1 + 10^{\mathrm{p}K_a^{\mathrm{O}} - \mathrm{pH}_i}}\right)$", "(8)"),
+            (r"$K_{\mathrm{app}}(\mathrm{pH}_i)\ =\ K_0\left(\dfrac{1 + 10^{\mathrm{p}K_a^{\mathrm{O}} - \mathrm{pH}_i}}{1 + 10^{\mathrm{p}K_a^{\mathrm{D}} - \mathrm{pH}_i}}\right)^{\!4}, \qquad \Delta\Delta G_{\mathrm{tet}}(\mathrm{pH}_i)\ =\ -4RT\ln\!\left(\dfrac{1 + 10^{\mathrm{p}K_a^{\mathrm{D}} - \mathrm{pH}_i}}{1 + 10^{\mathrm{p}K_a^{\mathrm{O}} - \mathrm{pH}_i}}\right)$", "(8)", 10.2),
         ],
         OUT_DIR / "eq_block4_wyman_linkage.png",
-        figsize=(10.2, 1.15),
+        figsize=(6.50, 0.68),
     )
-    # Also keep eq_block2_ode_system.png synced as an alias in case any legacy link references it
+    p_eq5 = _render_eq_block(
+        [
+            (r"$\dfrac{S}{V}\ =\ \dfrac{4}{d}, \qquad R_{\mathrm{in}}(d)\ =\ \dfrac{1}{\pi}\sqrt{R_m R_i}\,d^{-3/2}, \qquad V_{\mathrm{cyt}}\ =\ V_{\mathrm{var}}\left(1 - f_{\mathrm{mito}}\right)$", "(9)", 10.6),
+        ],
+        OUT_DIR / "eq_block5_cfiber_scaling.png",
+        figsize=(6.50, 0.62),
+    )
     shutil.copy2(p_eq3, OUT_DIR / "eq_block2_ode_system.png")
-    return [p_eq1, p_eq2, p_eq3, p_eq4]
+    return [p_eq1, p_eq2, p_eq3, p_eq4, p_eq5]
 
 
 def main():
