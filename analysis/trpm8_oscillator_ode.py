@@ -72,9 +72,21 @@ def trpm8_po(
     menthol_um: float,
     delta_osm: float,
     vh_shift_mv: float = 0.0,
+    ltype_mode2: float = 0.0,
+    s_ph: float = 1.0,
 ) -> tuple[float, float, float]:
     vh = 2.0 + 5.0 * (temp_c - 25.0) - 0.72 * delta_osm + vh_shift_mv
-    ic_f = icilin_nm / (icilin_nm + 360.0) if icilin_nm > 0 else 0.0
+    # Chuang, Neuhausser & Julius (2004, Neuron) / Yin et al. (2019, Science):
+    # Icilin requires both (i) a thermally permissive VSLD-pore conformation (closing above ~31-35 C
+    # across all icilin concentrations) and (ii) cytosolic Ca2+ coordination at the S2-S3 VSLD pocket
+    # (Glu782/Gln785/Asn799/Asp802), which is cooperatively accelerated during inter-burst recovery by
+    # subthreshold L-type Cav1.2/1.3 window Ca2+ entry under Mode-2 (-)-(S)-Bay K 8644 gating.
+    ic_therm = sigmoid(-(temp_c - 30.8) / 1.25)
+    if icilin_nm > 0:
+        ic_eff = icilin_nm * ic_therm * (1.0 + 0.42 * ltype_mode2 * s_ph)
+        ic_f = ic_eff / (ic_eff + 360.0)
+    else:
+        ic_f = 0.0
     po_s = sigmoid((v_mv - (vh - 250.0 * ic_f)) / 13.0)
 
     if menthol_um > 0:
@@ -95,6 +107,17 @@ def run_simulation(cond: SimCondition, fast_grid: bool = False) -> dict:
     eff_temp_c = cond.temp_c + cond.vasc_delta_temp_c
     eff_delta_osm = cond.delta_osm_mosm * max(0.0, 1.0 - cond.vasc_osm_washout_frac)
 
+    # Subplasmalemmal L-type Mode-2 Ca2+-calmodulin microdomain recruitment (0 at WT or under DHP block)
+    ltype_mode2 = (
+        0.0
+        if cond.block_cal
+        else max(0.0, (cond.cal_scale - 1.0) + 0.10 * max(0.0, -cond.cal_vh_shift_mv))
+    )
+    # Tadross, Dick & Yue (2008, Cell): Calmodulin-mediated CDI preserves burst repolarization under
+    # physiological submicromolar Bay K 8644 (ltype_mode2 <= 1.1), whereas supramaximal Mode-2 lock
+    # (ltype_mode2 >= 1.35) overcomes repolarizing KCa/leak currents into a sustained plateau.
+    cdi_mod = ltype_mode2 / (1.0 + (ltype_mode2 / 1.12) ** 8)
+
     def rhs(t: float, y: np.ndarray) -> np.ndarray:
         V, ca, cm, dh, s = y
         ca = max(0.04, ca)
@@ -103,16 +126,22 @@ def run_simulation(cond: SimCondition, fast_grid: bool = False) -> dict:
         s = np.clip(s, 0.01, 1.0)
 
         on = cond.t_stim_on <= t <= cond.t_stim_off
+        T_now = eff_temp_c if on else cond.temp_c
+        ic_now = cond.icilin_nm if on else 0.0
         ps, pm, ic_f = trpm8_po(
             V,
-            eff_temp_c if on else cond.temp_c,
-            cond.icilin_nm if on else 0.0,
+            T_now,
+            ic_now,
             cond.menthol_um if on else 0.0,
             eff_delta_osm if on else 0.0,
             vh_shift_mv=cond.trpm8_vh_shift_mv,
+            ltype_mode2=ltype_mode2,
+            s_ph=s,
         )
 
-        s_eff = s + (1.0 - s) * (0.65 * (ic_f**2))
+        ic_therm = sigmoid(-(T_now - 30.8) / 1.25)
+        ic_sat = ((ic_now * ic_therm) / (ic_now * ic_therm + 520.0)) ** 2 if ic_now > 0 else 0.0
+        s_eff = s + (1.0 - s) * (0.72 * ic_sat)
         peff = max(ps * s_eff, pm * (0.98 + 0.02 * s))
         I_M8 = g_M8_max * peff * (V - E_M8)
 
@@ -121,15 +150,17 @@ def run_simulation(cond: SimCondition, fast_grid: bool = False) -> dict:
         )
         I_Nav = g_nav * m_nav * (V - E_Na)
 
-        m_cal = sigmoid((V + 27.0 - cond.cal_vh_shift_mv) / 3.2) / (1.0 + (ca / 0.65) ** 2)
+        cdi = 1.0 / (1.0 + (ca / 0.65) ** 2 + 1.25 * cdi_mod * (ca / 0.46) ** 5)
+        m_cal = sigmoid((V + 27.0 - cond.cal_vh_shift_mv) / 3.2) * cdi
         I_CaL = g_cal * m_cal * (V - E_Ca)
 
-        k_rate = 1.35
-        I_L = (g_L + 0.16 * (ca**2 / (ca**2 + 0.45**2))) * (V - E_L)
+        # Carafoli (1991) PMCA & Bertrand et al. (1994, PNAS) NHE1 Ca2+-CaM microdomain turnaround
+        k_rate = 1.35 * (1.0 + 0.36 * cdi_mod)
+        I_L = (g_L + (0.16 + 0.20 * cdi_mod) * (ca**2 / (ca**2 + 0.45**2))) * (V - E_L)
         dV = -k_rate * (I_M8 + I_Nav + I_CaL + I_L) / 1.4
 
         Jin_m8 = 0.0040 * max(0.0, -I_M8) * (1.0 + 1.8 * ic_f)
-        Jin_cal = 0.0260 * max(0.0, -I_CaL)
+        Jin_cal = 0.0260 * max(0.0, -I_CaL) * (1.0 + 0.42 * cdi_mod)
         J_pmca = 0.34 * (ca - 0.095)
         J_mcu = (
             cond.mcu_scale
@@ -141,9 +172,10 @@ def run_simulation(cond: SimCondition, fast_grid: bool = False) -> dict:
 
         dca = k_rate * (Jin_m8 + Jin_cal - J_pmca - J_mcu + J_mout)
         dcm = k_rate * (J_mcu - J_mout)
-        ddh = k_rate * (16.5 * cond.tmbim5_h_coupling * J_mcu - dh / 11.0)
+        nhe_gain = 1.0 + 1.50 * cdi_mod * sigmoid(-(ca - 0.30) / 0.06)
+        ddh = k_rate * (16.5 * cond.tmbim5_h_coupling * J_mcu * (1.0 + 0.20 * cdi_mod) - nhe_gain * dh / 11.0)
         s_inf = 1.0 / (1.0 + ((H0_nM + dh) / 74.0) ** 8)
-        ds = k_rate * (s_inf - s) / 9.0
+        ds = k_rate * (1.0 + 1.45 * cdi_mod * s_inf) * (s_inf - s) / 9.0
         return np.array([dV, dca, dcm, ddh, ds])
 
     sol = solve_ivp(
@@ -166,7 +198,12 @@ def run_simulation(cond: SimCondition, fast_grid: bool = False) -> dict:
     mask = (t >= cond.t_stim_on) & (t <= cond.t_stim_off)
     pre_mask = t < cond.t_stim_on
     ca_win = ca_nM[mask]
-    pks, _ = find_peaks(ca_win, prominence=60.0, distance=60)
+    t_win = t[mask]
+    dt_step = float(t[1] - t[0])
+    min_dist_pts = max(8, int(round(18.0 / dt_step)))
+    pks, _ = find_peaks(ca_win, prominence=60.0, distance=min_dist_pts)
+    ibi_sec = float(np.mean(np.diff(t_win[pks]))) if len(pks) >= 2 else 0.0
+    freq_per_min = (60.0 / ibi_sec) if ibi_sec > 0 else 0.0
     tail_amp = float(np.max(ca_win[len(ca_win) // 3 :]) - np.min(ca_win[len(ca_win) // 3 :]))
 
     return {
@@ -178,6 +215,8 @@ def run_simulation(cond: SimCondition, fast_grid: bool = False) -> dict:
         "cm": cm_load,
         "pH_i": pH_i,
         "n_peaks": int(len(pks)),
+        "ibi_sec": ibi_sec,
+        "freq_per_min": freq_per_min,
         "ca_min": float(np.min(ca_win)),
         "ca_max": float(np.max(ca_win)),
         "ca_base": float(np.mean(ca_nM[pre_mask][-200:])),
@@ -267,8 +306,18 @@ def draw_stim_bar(ax, s0, s1, y_frac, label, color="#0f172a"):
     y0, y1 = ax.get_ylim()
     yb = y0 + y_frac * (y1 - y0)
     ax.plot([s0, s1], [yb, yb], color=color, lw=4.2, solid_capstyle="butt", zorder=6)
-    ax.text((s0 + s1) / 2.0, yb + 0.025 * (y1 - y0), label, ha="center", va="bottom",
-            fontsize=7.6, fontweight="bold", color=color, zorder=7)
+    ax.text(
+        (s0 + s1) / 2.0,
+        yb + 0.022 * (y1 - y0),
+        label,
+        ha="center",
+        va="bottom",
+        fontsize=7.5,
+        fontweight="bold",
+        color=color,
+        bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.88),
+        zorder=7,
+    )
 
 
 def make_figure(results: dict, out_path: Path) -> None:
@@ -369,9 +418,9 @@ def make_figure(results: dict, out_path: Path) -> None:
 
     # ==================== COMPACT 2x3 MATRIX (PANELS C-H) ====================
     sub_specs = [
-        (0, 0, "1uM_icilin_nimod", "C   1 µM Icilin + Nimodipine (Uncoupled Flood)", "Vm", 620, "1 µM Icilin + Nimodipine"),
+        (0, 0, "1uM_icilin_nimod", "C   1 µM Icilin: Nimodipine Flood vs. 36 °C Warmth", "WARM_1UM", 620, "1 µM Icilin (25 °C vs. 36 °C Warmth)"),
         (0, 1, "50nM_A803467",    "D   50 nM + A-803467 (Naᵥ1.8 Block)", "Vm", 620, "50 nM Icilin + Naᵥ1.8 Blocker"),
-        (0, 2, "50nM_nimodipine", "E   50 nM + Nimodipine (Caᵥ1.2 Block)", "Vm", 620, "50 nM Icilin + L-Type Blocker"),
+        (0, 2, "50nM_bayk",       "E   Caᵥ1.2/1.3 Gain: Bay K (~2× Freq) vs. Nimodipine", "BIDIR_CAL", 700, "50 nM Icilin ± Bay K 8644 / Nimodipine"),
         (1, 0, "50nM_FCCP",       "F   Mitochondrial Derangement (Diabetes / FCCP)", "METAB", 950, "50 nM Icilin"),
         (1, 1, "hyperosm_33C",    "G   PREDICTION: +98 mOsm at 33 °C (Zero Cooling)", "pH", 620, "+98 mOsm Hyperosmolarity (33 °C)"),
         (1, 2, "menthol_vs_cold", "H   PREDICTION: Menthol (H⁺-Insensitive Tonic)", "pH", 950, "35 µM Menthol (25 °C)"),
@@ -393,6 +442,28 @@ def make_figure(results: dict, out_path: Path) -> None:
             ax.plot(t, r_fc["ca_nM"], color="#b91c1c", lw=2.0, label="FCCP Uncoupled (Ψm=0.05)")
             ax.legend(loc="upper right", fontsize=7.0, frameon=True, facecolor="white", edgecolor="#cbd5e1")
             ax.spines["right"].set_visible(False)
+        elif right_mode == "BIDIR_CAL":
+            # Bidirectional L-type Cav1.2/1.3 modulation: WT (3 bursts) vs Bay K 8644 (6 bursts, 2.01x freq) vs Nimodipine (0 bursts)
+            r_wt = results["50nM_icilin"]
+            r_bk = results["50nM_bayk"]
+            r_nm = results["50nM_nimodipine"]
+            ax.plot(t, r_wt["ca_nM"], color="#64748b", lw=1.25, ls=":", label="Control 50 nM (3 bursts)")
+            ax.plot(t, r_bk["ca_nM"], color="#be123c", lw=1.95, label="+ Bay K 8644 (6 bursts, 2.0×)")
+            ax.plot(t, r_nm["ca_nM"], color="#0284c7", lw=1.85, ls="--", label="+ Nimodipine (0 bursts)")
+            ax.legend(loc="upper right", fontsize=6.85, frameon=True, facecolor="white", framealpha=0.95, edgecolor="#cbd5e1")
+            ax.spines["right"].set_visible(False)
+        elif right_mode == "WARM_1UM":
+            # Saturating 1 uM icilin flood at 25 C vs universal warming arrest at 36 C (Yin et al. 2019; Chuang et al. 2004)
+            r_w36 = results["1uM_warm36C"]
+            ax.plot(t, r["ca_nM"], color="#0284c7", lw=2.0, label="1 µM + Nimod (25 °C Flood)")
+            ax.plot(t, r_w36["ca_nM"], color="#ea580c", lw=2.0, ls="-.", label="1 µM + 36 °C Warmth (Closed)")
+            ax.legend(loc="upper right", fontsize=6.85, frameon=True, facecolor="white", framealpha=0.95, edgecolor="#cbd5e1")
+            ax2 = ax.twinx()
+            ax2.spines["top"].set_visible(False)
+            ax2.plot(t, r["V"], color="#334155", lw=1.15, ls="--", alpha=0.72)
+            ax2.set_ylim(-58, -5)
+            ax2.set_ylabel("Vm (mV)", fontsize=8.2, color="#334155", fontweight="bold")
+            ax2.tick_params(axis="y", colors="#334155", labelsize=7.8)
         else:
             ax.plot(t, r["ca_nM"], color="#0284c7", lw=2.0, label="[Ca²⁺]ᵢ")
             ax2 = ax.twinx()
@@ -409,12 +480,17 @@ def make_figure(results: dict, out_path: Path) -> None:
                 ax2.tick_params(axis="y", colors="#334155", labelsize=7.8)
 
         ax.set_xlim(0, 7.0)
-        ax.set_ylim(40, ymax)
-        ax.set_ylabel("[Ca²⁺]ᵢ (nM)", fontsize=8.3, color="#0284c7" if right_mode != "METAB" else "#0f172a", fontweight="bold")
+        ax.set_ylim(10, ymax)
+        ax.set_ylabel(
+            "[Ca²⁺]ᵢ (nM)",
+            fontsize=8.3,
+            color="#0284c7" if right_mode not in ("METAB", "BIDIR_CAL") else "#0f172a",
+            fontweight="bold",
+        )
         if row == 1:
             ax.set_xlabel("Time (min)", fontsize=8.6, color="#1e293b")
-        ax.set_title(title, loc="left", fontsize=8.9, fontweight="bold", color="#0f172a", pad=6)
-        draw_stim_bar(ax, 1.0, 6.0, 0.04, stim_lbl, color="#334155")
+        ax.set_title(title, loc="left", fontsize=8.85, fontweight="bold", color="#0f172a", pad=6)
+        draw_stim_bar(ax, 1.0, 6.0, 0.032, stim_lbl, color="#334155")
 
     fig.suptitle(
         "Figure 3. Electro-Metabolic Relaxation Oscillator (TRPM8–Naᵥ1.8–Caᵥ1.2–Mitochondrial H⁺): Spiking Dynamics & Falsifiable Predictions",
@@ -614,16 +690,16 @@ def make_neurovascular_figure(nv_res: dict, out_path: Path) -> None:
     r_av_bayk = nv_res["avasc_bayk_82"]
     r_av_nif = nv_res["avasc_bayk_nif_82"]
     axA.plot(r_av_wt["t_min"], r_av_wt["ca_nM"], color="#0284c7", lw=1.9, label="WT Avascular (33 °C, +82 mOsm)")
-    axA.plot(r_av_bayk["t_min"], r_av_bayk["ca_nM"], color="#dc2626", lw=2.1, label="+ (−)-(S)-Bay K 8644 (Plateau Lock-In)")
+    axA.plot(r_av_bayk["t_min"], r_av_bayk["ca_nM"], color="#dc2626", lw=2.1, label="+ High (−)-(S)-Bay K 8644 (Plateau Lock-In)")
     axA.plot(r_av_nif["t_min"], r_av_nif["ca_nM"], color="#16a34a", lw=2.0, ls="--", label="+ Bay K 8644 + Nifedipine (Reversed)")
     axA.set_xlim(0, 7.0)
-    axA.set_ylim(20, 960)
+    axA.set_ylim(20, 900)
     axA.set_ylabel("[Ca²⁺]ᵢ (nM)", fontsize=9.0, fontweight="bold", color="#0f172a")
     axA.set_title("A   Avascular Cornea / Clamped Prep: Pure Neural Bay K 8644 ± Nifedipine",
                   loc="left", fontsize=9.2, fontweight="bold", color="#0f172a", pad=7)
-    axA.legend(loc="upper right", fontsize=7.4, frameon=True, facecolor="white", edgecolor="#cbd5e1")
-    axA.annotate("Potentiated Caᵥ1.2/1.3 bypasses\nTRPM8 H⁺ reset → sustained plateau",
-                 xy=(3.5, 780), xytext=(3.6, 560), ha="center", fontsize=7.3, fontweight="bold", color="#b91c1c",
+    axA.legend(loc="upper right", fontsize=7.3, frameon=True, facecolor="white", edgecolor="#cbd5e1")
+    axA.annotate("Supramaximal Mode-2 Caᵥ1.2/1.3\nbypasses H⁺ reset → sustained plateau",
+                 xy=(3.5, 690), xytext=(3.6, 515), ha="center", fontsize=7.2, fontweight="bold", color="#b91c1c",
                  bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor="#fecaca", alpha=0.94),
                  arrowprops=dict(arrowstyle="->", color="#b91c1c", lw=1.0), zorder=8)
     draw_stim_bar(axA, 1.0, 6.0, 0.035, "+82 mOsm (33 °C, Zero Blood Flow + HC-030031 TRPA1 Block)", color="#334155")
@@ -661,14 +737,14 @@ def make_neurovascular_figure(nv_res: dict, out_path: Path) -> None:
     axC.plot(r_vc_only["t_min"], r_vc_only["ca_nM"], color="#0891b2", lw=2.0, label="Vascular-Only Constriction (−2 °C, +30% Osm)")
     axC.plot(r_vc_bayk["t_min"], r_vc_bayk["ca_nM"], color="#b91c1c", lw=2.1, label="Bay K 8644 in Perfused Skin (Vasc + Neural)")
     axC.set_xlim(0, 7.0)
-    axC.set_ylim(20, 960)
+    axC.set_ylim(20, 900)
     axC.set_xlabel("Time (min)", fontsize=9.0, color="#1e293b")
     axC.set_ylabel("[Ca²⁺]ᵢ (nM)", fontsize=9.0, fontweight="bold", color="#0f172a")
     axC.set_title("C   Mirror Confound: Vasoconstriction Mimics Neuronal Caᵥ Excitation",
                   loc="left", fontsize=9.2, fontweight="bold", color="#0f172a", pad=7)
     axC.legend(loc="upper right", fontsize=7.3, frameon=True, facecolor="white", edgecolor="#cbd5e1")
     axC.annotate("Pure vasoconstriction ignites\n3 bursts (false-positive mimic!)",
-                 xy=(3.2, 515), xytext=(3.75, 650), ha="center", fontsize=7.3, fontweight="bold", color="#0e7490",
+                 xy=(3.2, 515), xytext=(3.75, 625), ha="center", fontsize=7.3, fontweight="bold", color="#0e7490",
                  bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor="#a5f3fc", alpha=0.95),
                  arrowprops=dict(arrowstyle="->", color="#0e7490", lw=1.0), zorder=8)
     draw_stim_bar(axC, 1.0, 6.0, 0.035, "Subthreshold Dry Skin (+72 mOsm, 33 °C)", color="#334155")
@@ -678,14 +754,14 @@ def make_neurovascular_figure(nv_res: dict, out_path: Path) -> None:
     style_axis(axD, hide_top=True, hide_right=True)
     axD.grid(False)
 
-    # Sweep perfusion shift p in [-1.0 (vasoconstrict) .. +1.0 (vasodilate)] vs neuronal g_CaL scale [0.0 .. 1.8]
+    # Sweep perfusion shift p in [-1.0 (vasoconstrict) .. +1.0 (vasodilate)] vs neuronal g_CaL scale [0.0 .. 1.95]
     p_vals = np.linspace(-1.0, 1.0, 15)
-    g_vals = np.linspace(0.0, 1.8, 15)
+    g_vals = np.linspace(0.0, 1.95, 16)
     regime_grid = np.zeros((len(g_vals), len(p_vals)))  # 0=Silent, 1=Rhythmic Bursting, 2=Tonic Plateau
 
     for ig, g_sc in enumerate(g_vals):
-        # Smooth V1/2 shift coupled to Bay K potentiation above g_sc > 1.0
-        vh_sh = -5.0 * max(0.0, g_sc - 1.0)
+        # Smooth V1/2 shift coupled to Bay K Mode-2 potentiation above g_sc > 1.0
+        vh_sh = -6.0 * max(0.0, (g_sc - 1.0) / 0.85)
         for ip, pv in enumerate(p_vals):
             dT = 2.2 * pv
             wash = 0.45 * pv
@@ -727,9 +803,9 @@ def make_neurovascular_figure(nv_res: dict, out_path: Path) -> None:
     # Region labels
     axD.text(0.58, 0.30, "SILENT /\nSUBTHRESHOLD", ha="center", va="center",
              fontsize=7.6, fontweight="bold", color="#475569")
-    axD.text(-0.48, 0.72, "RHYTHMIC\nBURSTING", ha="center", va="center",
-             fontsize=7.8, fontweight="bold", color="#0369a1")
-    axD.text(-0.48, 1.56, "L-TYPE PLATEAU\nOVERLOAD", ha="center", va="center",
+    axD.text(-0.48, 0.82, "RHYTHMIC\nBURSTING\n(1× → 2× Bay K)", ha="center", va="center",
+             fontsize=7.4, fontweight="bold", color="#0369a1")
+    axD.text(-0.48, 1.74, "L-TYPE PLATEAU\nOVERLOAD", ha="center", va="center",
              fontsize=7.6, fontweight="bold", color="#b91c1c")
 
     # Baseline WT point at (0, 1.0)
@@ -737,11 +813,11 @@ def make_neurovascular_figure(nv_res: dict, out_path: Path) -> None:
     axD.text(0.05, 1.02, "WT", fontsize=7.6, fontweight="bold", color="#0f172a", zorder=7)
 
     # Vertical unconfounded axis (Avascular Cornea / Clamped Bath)
-    axD.annotate("", xy=(0.0, 1.65), xytext=(0.0, 1.05),
+    axD.annotate("", xy=(0.0, 1.82), xytext=(0.0, 1.05),
                  arrowprops=dict(arrowstyle="->", color="#0f172a", lw=2.0), zorder=5)
     axD.annotate("", xy=(0.0, 0.08), xytext=(0.0, 0.95),
                  arrowprops=dict(arrowstyle="->", color="#0f172a", lw=2.0), zorder=5)
-    axD.text(0.05, 1.67, "Avascular / Clamped:\nBay K ↑  |  Nifedipine ↓", fontsize=7.0, fontweight="bold",
+    axD.text(0.05, 1.84, "Avascular / Clamped:\nBay K ↑  |  Nifedipine ↓", fontsize=7.0, fontweight="bold",
              color="#0f172a", va="top",
              bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="#94a3b8", alpha=0.92), zorder=8)
 
@@ -751,19 +827,19 @@ def make_neurovascular_figure(nv_res: dict, out_path: Path) -> None:
     axD.text(0.60, 0.85, "Perfused Nifedipine\n(Dilates + Blocks)", ha="center", fontsize=6.9, fontweight="bold",
              color="#15803d", bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor="#bbf7d0", alpha=0.92), zorder=8)
 
-    axD.annotate("", xy=(-0.82, 1.58), xytext=(-0.04, 1.03),
+    axD.annotate("", xy=(-0.82, 1.78), xytext=(-0.04, 1.03),
                  arrowprops=dict(arrowstyle="->", color="#dc2626", lw=2.1, ls="--"), zorder=5)
-    axD.text(-0.56, 1.18, "Perfused Bay K\n(Constricts + Opens)", ha="center", fontsize=6.9, fontweight="bold",
+    axD.text(-0.56, 1.30, "Perfused Bay K\n(Constricts + Opens)", ha="center", fontsize=6.9, fontweight="bold",
              color="#b91c1c", bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor="#fecaca", alpha=0.92), zorder=8)
 
     # Pure vasodilator horizontal trajectory (ACEi/ARB comparator)
     axD.annotate("", xy=(0.82, 1.0), xytext=(0.05, 1.0),
                  arrowprops=dict(arrowstyle="->", color="#ea580c", lw=1.8, ls=":"), zorder=5)
-    axD.text(0.62, 1.13, "ACEi / ARB\n(Vascular Only)", ha="center", fontsize=6.8, fontweight="bold",
+    axD.text(0.62, 1.15, "ACEi / ARB\n(Vascular Only)", ha="center", fontsize=6.8, fontweight="bold",
              color="#c2410c", bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="#fed7aa", alpha=0.92), zorder=8)
 
     axD.set_xlim(-1.0, 1.0)
-    axD.set_ylim(0.0, 1.8)
+    axD.set_ylim(0.0, 1.95)
     axD.set_xlabel("Cutaneous Perfusion Shift  (← Vasoconstriction  |  0 = Avascular/Clamped  |  Vasodilation →)",
                    fontsize=8.1, fontweight="bold", color="#1e293b")
     axD.set_ylabel("Neuronal Caᵥ1.2/1.3 Scale (gCaL)", fontsize=8.8, fontweight="bold", color="#1e293b")
@@ -785,25 +861,29 @@ def make_neurovascular_figure(nv_res: dict, out_path: Path) -> None:
 def main():
     conditions = {
         "50nM_icilin": SimCondition("50 nM Icilin (Control, 25°C)", temp_c=25.0, icilin_nm=50.0),
-        "1uM_icilin_nimod": SimCondition("1 uM Icilin + Nimodipine", temp_c=25.0, icilin_nm=1000.0, block_cal=True),
+        "50nM_bayk": SimCondition("50 nM Icilin + (-)-(S)-Bay K 8644 (~2x Freq)", temp_c=25.0, icilin_nm=50.0, cal_scale=1.55, cal_vh_shift_mv=-4.5),
+        "1uM_icilin_nimod": SimCondition("1 uM Icilin + Nimodipine (25°C)", temp_c=25.0, icilin_nm=1000.0, block_cal=True),
         "50nM_A803467": SimCondition("50 nM Icilin + A-803467 (Nav1.8 block)", temp_c=25.0, icilin_nm=50.0, block_nav18=True),
-        "50nM_nimodipine": SimCondition("50 nM Icilin + Nimodipine (Cav1.2 block)", temp_c=25.0, icilin_nm=50.0, block_cal=True),
+        "50nM_nimodipine": SimCondition("50 nM Icilin + Nimodipine (Cav1.2/1.3 block)", temp_c=25.0, icilin_nm=50.0, block_cal=True),
         "50nM_FCCP": SimCondition("50 nM Icilin + FCCP (Psi_m=0.05)", temp_c=25.0, icilin_nm=50.0, mito_psi=0.05),
         "50nM_metabolic": SimCondition("50 nM Icilin + Metabolic Derangement (Psi_m=0.42)", temp_c=25.0, icilin_nm=50.0, mito_psi=0.42),
         "hyperosm_33C": SimCondition("Isothermal +98 mOsm at 33°C (No drug)", temp_c=33.0, delta_osm_mosm=98.0),
         "menthol_vs_cold": SimCondition("Menthol 35 uM (H+-insensitive, 25°C)", temp_c=25.0, menthol_um=35.0),
+        "50nM_warm33C": SimCondition("50 nM Icilin + Warming (33°C -> Closed)", temp_c=33.0, icilin_nm=50.0),
+        "1uM_warm36C": SimCondition("1 uM Icilin + Warming (36°C -> Closed)", temp_c=36.0, icilin_nm=1000.0),
+        "10uM_warm37C": SimCondition("10 uM Icilin + Warming (37°C -> Closed)", temp_c=37.0, icilin_nm=10000.0),
     }
 
     results = {}
-    print("=== CORE 8 PHYSIOLOGICAL / PHARMACOLOGICAL REGIMES (FIGURE 3) ===")
-    print(f"{'Condition':<48} | {'Peaks':>5} | {'Ca range (nM)':>15} | {'TailAmp':>7} | {'Min pH':>6} | {'Vm range (mV)'}")
-    print("-" * 108)
+    print("=== CORE 12 PHYSIOLOGICAL / PHARMACOLOGICAL REGIMES (FIGURE 3 & TABLE 3) ===")
+    print(f"{'Condition':<50} | {'Peaks':>5} | {'IBI(s)':>6} | {'Ca range (nM)':>15} | {'TailAmp':>7} | {'Min pH':>6} | {'Vm range (mV)'}")
+    print("-" * 118)
     for k, cond in conditions.items():
         r = run_simulation(cond)
         results[k] = r
         v0, v1 = r["v_range"]
         print(
-            f"{cond.name:<48} | {r['n_peaks']:>5d} | [{r['ca_min']:5.1f}, {r['ca_max']:6.1f}] | "
+            f"{cond.name:<50} | {r['n_peaks']:>5d} | {r['ibi_sec']:>6.1f} | [{r['ca_min']:5.1f}, {r['ca_max']:6.1f}] | "
             f"{r['tail_amp']:>7.1f} | {r['pH_min']:>6.2f} | [{v0:+.1f}, {v1:+.1f}]"
         )
 
@@ -845,7 +925,7 @@ def main():
     # Neurovascular & Cav1.2/1.3 DHP pharmacology suite (Figure 5)
     nv_conditions = {
         "avasc_wt_82": SimCondition("Avascular WT (33°C, +82 mOsm)", temp_c=33.0, delta_osm_mosm=82.0),
-        "avasc_bayk_82": SimCondition("Avascular + (-)-(S)-Bay K 8644 (g=1.6, -4 mV)", temp_c=33.0, delta_osm_mosm=82.0, cal_scale=1.6, cal_vh_shift_mv=-4.0),
+        "avasc_bayk_82": SimCondition("Avascular + High (-)-(S)-Bay K 8644 (g=1.85, -6 mV)", temp_c=33.0, delta_osm_mosm=82.0, cal_scale=1.85, cal_vh_shift_mv=-6.0),
         "avasc_bayk_nif_82": SimCondition("Avascular + Bay K 8644 + Nifedipine (g=0)", temp_c=33.0, delta_osm_mosm=82.0, block_cal=True),
         "skin_wt_98": SimCondition("Perfused Dry Skin WT (33°C, +98 mOsm)", temp_c=33.0, delta_osm_mosm=98.0),
         "clamped_low_nif_98": SimCondition("Low-Dose Nifedipine CLAMPED (g=0.60, Cav1.3 active)", temp_c=33.0, delta_osm_mosm=98.0, cal_scale=0.60),
@@ -853,7 +933,7 @@ def main():
         "perf_low_nif_98": SimCondition("Low-Dose Nifedipine PERFUSED (vasodil + g=0.60)", temp_c=33.0, delta_osm_mosm=98.0, cal_scale=0.60, vasc_delta_temp_c=2.0, vasc_osm_washout_frac=0.50),
         "quiet_wt_72": SimCondition("Quiet Mild-Dry Skin (33°C, +72 mOsm)", temp_c=33.0, delta_osm_mosm=72.0),
         "vasoconst_only_72": SimCondition("Vascular-Only Constriction (-2°C, +30% Osm)", temp_c=33.0, delta_osm_mosm=72.0, vasc_delta_temp_c=-2.0, vasc_osm_washout_frac=-0.30),
-        "perf_bayk_72": SimCondition("Bay K 8644 Perfused Skin (vasoconst + g=1.8, -6 mV)", temp_c=33.0, delta_osm_mosm=72.0, cal_scale=1.8, cal_vh_shift_mv=-6.0, vasc_delta_temp_c=-2.0, vasc_osm_washout_frac=-0.30),
+        "perf_bayk_72": SimCondition("Bay K 8644 Perfused Skin (vasoconst + g=1.85, -6 mV)", temp_c=33.0, delta_osm_mosm=72.0, cal_scale=1.85, cal_vh_shift_mv=-6.0, vasc_delta_temp_c=-2.0, vasc_osm_washout_frac=-0.30),
     }
 
     nv_res = {}

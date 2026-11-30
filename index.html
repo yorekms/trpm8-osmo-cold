@@ -280,7 +280,7 @@
   </nav>
 
   <header id="top">
-    <div class="eyebrow">Open Theoretical &amp; Computational Biophysics Chapter-Scale Preprint • v2.6 (C-Fiber + OpenMM/PROPKA + Appendix A T<sub>eff,M8</sub>) • 217 Peer-Reviewed Citations</div>
+    <div class="eyebrow">Open Theoretical &amp; Computational Biophysics Chapter-Scale Preprint • v2.7 (VSLD Coincidence, ~2&times; Bay K Gain, C-Fiber, OpenMM &amp; T<sub>eff,M8</sub>) • 223 Peer-Reviewed Citations</div>
     <h1>An Electro-Metabolic Relaxation Oscillator Model of Peripheral TRPM8 Osmosensation and Cold Coding: Human Genetic, Mitochondrial, and Neurovascular Predictions</h1>
     <div class="authors">Matthew S. Yorek, M.S.</div>
     <div class="affil">Department of Anesthesiology, University of Virginia, Charlottesville, VA, USA &bull; ORCID: <a href="https://orcid.org/0000-0002-4737-9367" target="_blank" rel="noopener" style="color:var(--sky);text-decoration:none;">0000-0002-4737-9367</a></div>
@@ -323,7 +323,7 @@
       <div class="kpi-desc">OpenMM/PROPKA across 11 cryo-EM states shows TRPM8 His667 upshifts to <strong>7.05</strong> in desensitized 9VNA (matching pH<sub>1/2</sub> = 7.13), menthol drops His845 to <strong>3.22–4.23</strong>, and TMBIM5 Asp325 sits at <strong>9.60</strong>.</div>
     </div>
     <div class="kpi vi">
-      <div><span class="kpi-val">10 Figures</span><span class="kpi-unit">&bull; 217 Citations</span></div>
+      <div><span class="kpi-val">10 Figures</span><span class="kpi-unit">&bull; 223 Citations</span></div>
       <div class="kpi-desc">Full 6-paradigm dialectics, 6-ODE rival &amp; 7-ODE C-fiber swelling models, plus Appendix A Appalachian hypobaric/condensation T<sub>eff,M8</sub> calculator.</div>
     </div>
   </div>
@@ -350,7 +350,7 @@
       </div>
     </div>
     <div class="callout">
-      <strong>Chapter-Scale Theoretical Scope, Atomistic / C-Fiber Rigor &amp; Appendix A Mountain Psychrometrics (v2.6):</strong> Anchored in <strong>217 peer-reviewed studies</strong>, this synthesis steelmans all six rival paradigms with complete multi-point rebuttals (Table 5), 6-ODE dynamical benchmarks (Figure 7), empirical OpenMM Amber14/OBC2 + PROPKA 3.5 electrostatics across 11 cryo-EM TRPM8 states and TMBIM5 (Figure 8, Tables 6–7), a 7-state model of the healthy vs. diseased peripheral C-fiber microenvironment (Figure 9, Table 9), and an Appendix A barometric/condensation transport model defining the zero-free-parameter <strong>TRPM8 Neuro-Effective Temperature (T<sub>eff,M8</sub>)</strong> across an Appalachian treeline-to-wet-canopy transect (Figure 10, Table 10), paired with seven Popperian refutation protocols (Table 8).
+      <strong>Chapter-Scale Theoretical Scope, VSLD Coincidence / Bay K Gain, C-Fiber Rigor &amp; Appendix A Mountain Psychrometrics (v2.7):</strong> Anchored in <strong>223 peer-reviewed studies</strong>, this synthesis couples thermally permissive VSLD Ca<sup>2+</sup>–icilin coincidence gating and L-type Ca<sup>2+</sup>–calmodulin microdomain turnaround (~2.0&times; Bay K 8644 frequency doubling on 50 nM icilin + universal warming arrest across all icilin doses; Table 3, Figure 3C, E), steelmans all six rival paradigms (Table 5, Figure 7), computes OpenMM Amber14/OBC2 + PROPKA 3.5 electrostatics across 11 cryo-EM TRPM8 states and TMBIM5 (Figure 8, Tables 6–7), models the 7-state healthy vs. diseased peripheral C-fiber microenvironment (Figure 9, Table 9), and derives the Appendix A barometric/condensation <strong>TRPM8 Neuro-Effective Temperature (T<sub>eff,M8</sub>)</strong> across an Appalachian treeline-to-wet-canopy transect (Figure 10, Table 10), paired with seven Popperian refutation protocols (Table 8).
     </div>
   </section>
 
@@ -363,8 +363,9 @@
     </div>
 
     <div class="preset-bar" id="preset-bar">
-      <button type="button" class="preset-btn active" data-preset="ctrl">1. Control Bursting (25 &deg;C, 50 nM Icilin)</button>
-      <button type="button" class="preset-btn" data-preset="icilin_warm">1b. 50 nM Icilin + Warming to 33 &deg;C (TRPM8 Closes &rarr; Stops)</button>
+      <button type="button" class="preset-btn active" data-preset="ctrl">1. Control Bursting (25 &deg;C, 50 nM Icilin: 3 Bursts)</button>
+      <button type="button" class="preset-btn" data-preset="icilin_bayk">1b. 50 nM Icilin + (&minus;)-(S)-Bay K 8644 (~2&times; Freq: 6 Bursts)</button>
+      <button type="button" class="preset-btn" data-preset="icilin_warm">1c. Universal Warming Arrest (1 &mu;M Icilin + 36 &deg;C &rarr; Closed)</button>
       <button type="button" class="preset-btn" data-preset="brock_dry">2. Warm Winter/Corneal Dryness (33 &deg;C, +89 mOsm)</button>
       <button type="button" class="preset-btn" data-preset="isothermal98">3. Isothermal +98 mOsm (33 &deg;C, Zero Cooling)</button>
       <button type="button" class="preset-btn" data-preset="skin_dry22">4. Dry-Primed Skin in 22 &deg;C Gel (+56 mOsm)</button>
@@ -388,7 +389,7 @@
       <div class="sim-controls">
         <div class="ctrl-row">
           <div class="ctrl-lbl"><span>Temperature (T)</span><span class="ctrl-val" id="lbl-temp">25.0 &deg;C</span></div>
-          <input type="range" id="sl-temp" min="15" max="36" step="0.5" value="25">
+          <input type="range" id="sl-temp" min="15" max="38" step="0.5" value="25">
         </div>
         <div class="ctrl-row">
           <div class="ctrl-lbl"><span>Hyperosmolarity (+&Delta;Osm)</span><span class="ctrl-val" id="lbl-osm">+0 mOsm/kg</span></div>
@@ -408,7 +409,7 @@
         </div>
         <div class="ctrl-row">
           <div class="ctrl-lbl"><span>Neuronal L-Type Scale (g<sub>CaL</sub>)</span><span class="ctrl-val" id="lbl-cal">1.00&times;</span></div>
-          <input type="range" id="sl-cal" min="0.00" max="1.80" step="0.05" value="1.00">
+          <input type="range" id="sl-cal" min="0.00" max="1.95" step="0.05" value="1.00">
         </div>
         <div class="ctrl-row">
           <div class="ctrl-lbl"><span>Mitochondrial MCU Scale</span><span class="ctrl-val" id="lbl-mcu">1.00&times;</span></div>
@@ -594,9 +595,9 @@
           <span class="zoom-hint">&#x1F50D; Click to enlarge</span>
         </div>
         <div class="fig-body">
-          <div class="fig-tag">Figure 3 &bull; Core 8 Physiological &amp; Predictive Regimes</div>
-          <h3>Action-Potential Bursting, Pharmacological Dissociation &amp; Isothermal / Menthol Predictions</h3>
-          <p>Full 7-min spiking simulation &amp; single-burst zoom showing intraburst Na<sub>v</sub>1.8 slow-inactivation tapering and 180&deg; phase-locked pH<sub>i</sub> dips (A–B), pharmacological dissection under 1 &mu;M icilin, A-803467, nimodipine, and metabolic/FCCP uncoupling (C–F), isothermal +98 mOsm bursting at 33 &deg;C (G), and H<sup>+</sup>-insensitive menthol plateau (H).</p>
+          <div class="fig-tag">Figure 3 &bull; Core 10 Physiological, Bay K &amp; Thermal Regimes</div>
+          <h3>Action-Potential Bursting, ~2&times; Bay K 8644 Frequency Doubling, Universal Warming Arrest &amp; Menthol / Osmotic Predictions</h3>
+          <p>Full 7-min spiking simulation &amp; single-burst zoom showing intraburst Na<sub>v</sub>1.8 slow-inactivation tapering and 180&deg; phase-locked pH<sub>i</sub> dips (A–B), 1 &mu;M icilin flood vs. 36 &deg;C thermal closure (C), A-803467 Na<sub>v</sub>1.8 block (D), bidirectional L-type gain with (&minus;)-(S)-Bay K 8644 ~2.0&times; frequency doubling (3 &rarr; 6 bursts) vs. nimodipine abolition (E), metabolic/FCCP uncoupling (F), isothermal +98 mOsm bursting at 33 &deg;C (G), and H<sup>+</sup>-insensitive menthol plateau (H).</p>
         </div>
       </article>
 
@@ -1055,19 +1056,20 @@
 
   // ==================== EXACT 5-ODE BIOPHYSICAL INTEGRATOR (Equations 1-7) ====================
   const PRESETS = {
-    ctrl:          { temp: 25.0, osm: 0,   icilin: 50,   menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, vhCal: 0 },
-    icilin_warm:   { temp: 33.0, osm: 0,   icilin: 50,   menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, vhCal: 0 },
-    brock_dry:     { temp: 33.0, osm: 89,  icilin: 0,    menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, vhCal: 0 },
-    isothermal98:  { temp: 33.0, osm: 98,  icilin: 0,    menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, vhCal: 0 },
-    skin_dry22:    { temp: 22.0, osm: 56,  icilin: 0,    menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, vhCal: 0 },
-    skin_hyd22:    { temp: 22.0, osm: 0,   icilin: 0,    menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, vhCal: 0 },
-    menthol:       { temp: 25.0, osm: 0,   icilin: 0,    menthol: 35, psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, vhCal: 0 },
-    trpm8_gof:     { temp: 33.0, osm: 55,  icilin: 0,    menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, vhM8: -28, exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, vhCal: 0 },
-    scn10a_gof:    { temp: 25.0, osm: 0,   icilin: 25,   menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, vhM8: 0,   exprM8: 1.0, vhNav: -4, kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, vhCal: 0 },
-    micu1_lof:     { temp: 25.0, osm: 0,   icilin: 50,   menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.14, nMicu: 1.8, tmbim5: 1.0, vhCal: 0 },
-    diabetic:      { temp: 25.0, osm: 0,   icilin: 70,   menthol: 0,  psi: 0.85, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 0.45, vhCal: 0 },
-    diabetic_mcuko:{ temp: 25.0, osm: 0,   icilin: 70,   menthol: 0,  psi: 0.85, cal: 1.00, mcu: 0.03, perf: 0.00, bNav: false, bCal: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 0.45, vhCal: 0 },
-    bayk:          { temp: 33.0, osm: 82,  icilin: 0,    menthol: 0,  psi: 1.00, cal: 1.60, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, hGateOff: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, pmcaH: 0.0, vhCal: -4 },
+    ctrl:          { temp: 25.0, osm: 0,   icilin: 50,   menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, hGateOff: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, pmcaH: 0.0, vhCal: 0 },
+    icilin_bayk:   { temp: 25.0, osm: 0,   icilin: 50,   menthol: 0,  psi: 1.00, cal: 1.55, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, hGateOff: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, pmcaH: 0.0, vhCal: -4.5 },
+    icilin_warm:   { temp: 36.0, osm: 0,   icilin: 1000, menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, hGateOff: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, pmcaH: 0.0, vhCal: 0 },
+    brock_dry:     { temp: 33.0, osm: 89,  icilin: 0,    menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, hGateOff: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, pmcaH: 0.0, vhCal: 0 },
+    isothermal98:  { temp: 33.0, osm: 98,  icilin: 0,    menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, hGateOff: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, pmcaH: 0.0, vhCal: 0 },
+    skin_dry22:    { temp: 22.0, osm: 56,  icilin: 0,    menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, hGateOff: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, pmcaH: 0.0, vhCal: 0 },
+    skin_hyd22:    { temp: 22.0, osm: 0,   icilin: 0,    menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, hGateOff: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, pmcaH: 0.0, vhCal: 0 },
+    menthol:       { temp: 25.0, osm: 0,   icilin: 0,    menthol: 35, psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, hGateOff: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, pmcaH: 0.0, vhCal: 0 },
+    trpm8_gof:     { temp: 33.0, osm: 55,  icilin: 0,    menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, hGateOff: false, vhM8: -28, exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, pmcaH: 0.0, vhCal: 0 },
+    scn10a_gof:    { temp: 25.0, osm: 0,   icilin: 25,   menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, hGateOff: false, vhM8: 0,   exprM8: 1.0, vhNav: -4, kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, pmcaH: 0.0, vhCal: 0 },
+    micu1_lof:     { temp: 25.0, osm: 0,   icilin: 50,   menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, hGateOff: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.14, nMicu: 1.8, tmbim5: 1.0, pmcaH: 0.0, vhCal: 0 },
+    diabetic:      { temp: 25.0, osm: 0,   icilin: 70,   menthol: 0,  psi: 0.85, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, hGateOff: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 0.45, pmcaH: 0.0, vhCal: 0 },
+    diabetic_mcuko:{ temp: 25.0, osm: 0,   icilin: 70,   menthol: 0,  psi: 0.85, cal: 1.00, mcu: 0.03, perf: 0.00, bNav: false, bCal: false, hGateOff: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 0.45, pmcaH: 0.0, vhCal: 0 },
+    bayk:          { temp: 33.0, osm: 82,  icilin: 0,    menthol: 0,  psi: 1.00, cal: 1.85, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, hGateOff: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, pmcaH: 0.0, vhCal: -6.0 },
     perf_nif:      { temp: 33.0, osm: 98,  icilin: 0,    menthol: 0,  psi: 1.00, cal: 0.60, mcu: 1.00, perf: 0.91, bNav: false, bCal: false, hGateOff: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, pmcaH: 0.0, vhCal: 0 },
     rival_pmca:    { temp: 33.0, osm: 98,  icilin: 0,    menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, hGateOff: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 0.0, pmcaH: 16.5, vhCal: 0 },
     mut_h845q:     { temp: 33.0, osm: 98,  icilin: 0,    menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, hGateOff: true,  vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 0.9, pmcaH: 3.2, vhCal: 0 },
@@ -1088,12 +1090,15 @@
     const g_M8_max = 1.85 * cfg.exprM8;
     const g_nav = cfg.bNav ? 0.0 : 0.27;
     const g_cal = cfg.bCal ? 0.0 : (0.20 * cfg.cal);
-    const H0 = 50.12, k_rate = 1.35;
+    const H0 = 50.12;
     const dT_vasc = 2.2 * cfg.perf;
     const wash = 0.55 * cfg.perf;
     const eff_T = cfg.temp + dT_vasc;
     const eff_osm = cfg.osm * Math.max(0.0, 1.0 - wash);
-    const vhCal = cfg.vhCal !== 0 ? cfg.vhCal : (-5.0 * Math.max(0.0, cfg.cal - 1.0));
+    const vhCal = cfg.vhCal !== 0 ? cfg.vhCal : (-6.0 * Math.max(0.0, (cfg.cal - 1.0) / 0.85));
+    const ltype_mode2 = cfg.bCal ? 0.0 : Math.max(0.0, (cfg.cal - 1.0) + 0.10 * Math.max(0.0, -vhCal));
+    const cdi_mod = ltype_mode2 / (1.0 + Math.pow(ltype_mode2 / 1.12, 8.0));
+    const k_rate = 1.35 * (1.0 + 0.36 * cdi_mod);
 
     function deriv(t, y, out) {
       const V = y[0];
@@ -1109,12 +1114,16 @@
       const osm_now = on ? eff_osm : 0.0;
 
       const vh = 2.0 + 5.0 * (T_now - 25.0) - 0.72 * osm_now + cfg.vhM8;
-      const ic_f = ic_now > 0 ? ic_now / (ic_now + 360.0) : 0.0;
+      const ic_therm = sig(-(T_now - 30.8) / 1.25);
+      const s_gate = cfg.hGateOff ? 1.0 : s;
+      const ic_eff = ic_now > 0 ? (ic_now * ic_therm * (1.0 + 0.42 * ltype_mode2 * s_gate)) : 0.0;
+      const ic_f = ic_now > 0 ? (ic_eff / (ic_eff + 360.0)) : 0.0;
       const ps = sig((V - (vh - 250.0 * ic_f)) / 13.0);
       const pm = men_now > 0 ? sig((V - (vh - 82.0 * (men_now / (men_now + 60.0)))) / 13.0) : 0.0;
 
-      const s_gate = cfg.hGateOff ? 1.0 : s;
-      const s_eff = s_gate + (1.0 - s_gate) * (0.65 * ic_f * ic_f);
+      const ic_th_raw = ic_now * ic_therm;
+      const ic_sat = ic_now > 0 ? Math.pow(ic_th_raw / (ic_th_raw + 520.0), 2.0) : 0.0;
+      const s_eff = s_gate + (1.0 - s_gate) * (0.72 * ic_sat);
       const peff = Math.max(ps * s_eff, pm * (0.98 + 0.02 * s_gate));
       const I_M8 = g_M8_max * peff * (V - E_M8);
 
@@ -1122,15 +1131,16 @@
       const I_Nav = g_nav * m_nav * (V - E_Na);
 
       const r_ca = ca / 0.65;
-      const m_cal = sig((V + 27.0 - vhCal) / 3.2) / (1.0 + r_ca * r_ca);
+      const cdi = 1.0 / (1.0 + r_ca * r_ca + 1.25 * cdi_mod * Math.pow(ca / 0.46, 5.0));
+      const m_cal = sig((V + 27.0 - vhCal) / 3.2) * cdi;
       const I_CaL = g_cal * m_cal * (V - E_Ca);
 
       const ca2 = ca * ca;
-      const I_L = (g_L + 0.16 * (ca2 / (ca2 + 0.2025))) * (V - E_L);
+      const I_L = (g_L + (0.16 + 0.20 * cdi_mod) * (ca2 / (ca2 + 0.2025))) * (V - E_L);
       out[0] = -k_rate * (I_M8 + I_Nav + I_CaL + I_L) / 1.4;
 
       const Jin_m8 = 0.0040 * Math.max(0.0, -I_M8) * (1.0 + 1.8 * ic_f);
-      const Jin_cal = 0.0260 * Math.max(0.0, -I_CaL);
+      const Jin_cal = 0.0260 * Math.max(0.0, -I_CaL) * (1.0 + 0.42 * cdi_mod);
       const J_pmca = 0.34 * (ca - 0.095);
       const c_n = Math.pow(ca, cfg.nMicu);
       const kd_n = Math.pow(cfg.kdMicu, cfg.nMicu);
@@ -1139,9 +1149,10 @@
 
       out[1] = k_rate * (Jin_m8 + Jin_cal - J_pmca - J_mcu + J_mout);
       out[2] = k_rate * (J_mcu - J_mout);
-      out[3] = k_rate * (16.5 * cfg.tmbim5 * J_mcu + (cfg.pmcaH || 0.0) * Math.max(0.0, J_pmca) - dh / 11.0);
+      const nhe_gain = 1.0 + 1.50 * cdi_mod * sig(-(ca - 0.30) / 0.06);
+      out[3] = k_rate * (16.5 * cfg.tmbim5 * J_mcu * (1.0 + 0.20 * cdi_mod) + (cfg.pmcaH || 0.0) * Math.max(0.0, J_pmca) - nhe_gain * dh / 11.0);
       const s_inf = 1.0 / (1.0 + Math.pow((H0 + dh) / 74.0, 8.0));
-      out[4] = k_rate * (s_inf - s) / 9.0;
+      out[4] = k_rate * (1.0 + 1.45 * cdi_mod * s_inf) * (s_inf - s) / 9.0;
     }
 
     const dt = 0.05, tEnd = 420.0;

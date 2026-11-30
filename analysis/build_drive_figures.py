@@ -503,8 +503,8 @@ def _render_eq_block(lines: list[tuple[str, str]], out_path: Path, figsize: tupl
     for y, item in zip(ys, lines):
         eq, num = item[0], item[1]
         fs = item[2] if len(item) > 2 else 10.4
-        ax.text(0.465, y, eq, ha="center", va="center", fontsize=fs, color="#0f172a")
-        ax.text(0.985, y, num, ha="right", va="center", fontsize=10.2, color="#334155")
+        ax.text(0.452, y, eq, ha="center", va="center", fontsize=fs, color="#0f172a")
+        ax.text(0.988, y, num, ha="right", va="center", fontsize=10.2, color="#334155")
     fig.subplots_adjust(left=0.005, right=0.995, top=0.98, bottom=0.02)
     fig.savefig(out_path, dpi=350, facecolor="white")
     plt.close(fig)
@@ -531,9 +531,9 @@ def build_equation_blocks() -> list[Path]:
     )
     p_eq3 = _render_eq_block(
         [
-            (r"$C_m\,\dfrac{dV}{dt}\ =\ -k\,\left[\,I_{\mathrm{TRPM8}}(V, T, \mathrm{Osm}, s_{\mathrm{pH}}) + I_{\mathrm{Na_v1.8}}(V) + I_{\mathrm{Ca_L}}(V, c) + I_L(V, c)\,\right]$", "(5)", 10.3),
-            (r"$\dfrac{dc}{dt}\ =\ k\,\left[\,J_{\mathrm{in,M8}} + J_{\mathrm{in,CaL}} - J_{\mathrm{PMCA}}(c) - J_{\mathrm{MCU}}(c, \Psi_m) + J_{\mathrm{m,out}}(c_m)\,\right]$", "(6)", 10.3),
-            (r"$\dfrac{d(\Delta[\mathrm{H}^+]_i)}{dt}\ =\ k\left(\alpha_H J_{\mathrm{MCU}}(c, \Psi_m) - \dfrac{\Delta[\mathrm{H}^+]_i}{\tau_H}\right), \qquad \dfrac{ds_{\mathrm{pH}}}{dt}\ =\ k\,\dfrac{s_\infty([\mathrm{H}^+]_i) - s_{\mathrm{pH}}}{\tau_s}$", "(7)", 10.2),
+            (r"$C_m\,\dfrac{dV}{dt}\ =\ -k(\eta_L)\,\left[\,I_{\mathrm{TRPM8}}(V, T, \mathrm{Osm}, s_{\mathrm{pH}}, \eta_L) + I_{\mathrm{Na_v1.8}}(V) + I_{\mathrm{Ca_L}}(V, c, \eta_L) + I_L(V, c, \eta_L)\,\right]$", "(5)", 9.9),
+            (r"$\dfrac{dc}{dt}\ =\ k(\eta_L)\,\left[\,J_{\mathrm{in,M8}} + J_{\mathrm{in,CaL}} - J_{\mathrm{PMCA}}(c) - J_{\mathrm{MCU}}(c, \Psi_m) + J_{\mathrm{m,out}}(c_m)\,\right]$", "(6)", 10.1),
+            (r"$\dfrac{d(\Delta[\mathrm{H}^+]_i)}{dt}\ =\ k(\eta_L)\left(\alpha_H J_{\mathrm{MCU}}(c, \Psi_m) - \gamma_{\mathrm{NHE}}(c, \eta_L)\dfrac{\Delta[\mathrm{H}^+]_i}{\tau_H}\right), \quad \dfrac{ds_{\mathrm{pH}}}{dt}\ =\ k_s(s_\infty, \eta_L)\dfrac{s_\infty([\mathrm{H}^+]_i) - s_{\mathrm{pH}}}{\tau_s}$", "(7)", 9.6),
         ],
         OUT_DIR / "eq_block3_ode_system.png",
         figsize=(6.50, 1.62),
