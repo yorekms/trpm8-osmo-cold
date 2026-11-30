@@ -2,9 +2,9 @@
 
 Open-source computational biophysics, peripheral C-fiber microenvironment modeling, OpenMM/PROPKA cryo-EM electrostatics, cryo-EM/AlphaFold molecular kill-switches, human-genetics modeling, and barometric/condensation psychrometric mobile-application suite accompanying:
 
-> **Yorek MS (2026).** *An Electro-Metabolic Relaxation Oscillator Model of Peripheral TRPM8 Osmosensation and Cold Coding: Human Genetic, Mitochondrial, and Neurovascular Predictions* (Open Chapter-Scale Preprint v2.6 • 10 Figures • 10 Tables • Appendix A • 216 Peer-Reviewed Citations).
+> **Yorek MS (2026).** *An Electro-Metabolic Relaxation Oscillator Model of Peripheral TRPM8 Osmosensation and Cold Coding: Human Genetic, Mitochondrial, and Neurovascular Predictions* (Open Chapter-Scale Preprint v2.6 • 10 Figures • 10 Tables • Appendix A • 217 Peer-Reviewed Citations).
 
-- **Live Interactive Portal, 18-Preset ODE Cockpit & Live $T_{\text{eff,M8}}$ Calculator:** https://yorekms.github.io/trpm8-osmo-cold/
+- **Live Interactive Portal, 19-Preset ODE Cockpit & Live $T_{\text{eff,M8}}$ Calculator:** https://yorekms.github.io/trpm8-osmo-cold/
 - **Open Preprint PDF (v2.6):** https://yorekms.github.io/trpm8-osmo-cold/assets/TRPM8_Electro_Metabolic_Oscillator_Preprint_Yorek.pdf
 - **Companion Dew-Point Local VPD, $T_{\text{eff,M8}}$ & N-of-1 Psychophysics Web App:** https://yorekms.github.io/trpm8-osmo-cold/app/index.html
 

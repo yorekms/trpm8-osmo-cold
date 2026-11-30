@@ -280,7 +280,7 @@
   </nav>
 
   <header id="top">
-    <div class="eyebrow">Open Theoretical &amp; Computational Biophysics Chapter-Scale Preprint • v2.6 (C-Fiber + OpenMM/PROPKA + Appendix A T<sub>eff,M8</sub>) • 216 Peer-Reviewed Citations</div>
+    <div class="eyebrow">Open Theoretical &amp; Computational Biophysics Chapter-Scale Preprint • v2.6 (C-Fiber + OpenMM/PROPKA + Appendix A T<sub>eff,M8</sub>) • 217 Peer-Reviewed Citations</div>
     <h1>An Electro-Metabolic Relaxation Oscillator Model of Peripheral TRPM8 Osmosensation and Cold Coding: Human Genetic, Mitochondrial, and Neurovascular Predictions</h1>
     <div class="authors">Matthew S. Yorek, M.S.</div>
     <div class="affil">Department of Anesthesiology, University of Virginia, Charlottesville, VA, USA &bull; ORCID: <a href="https://orcid.org/0000-0002-4737-9367" target="_blank" rel="noopener" style="color:var(--sky);text-decoration:none;">0000-0002-4737-9367</a></div>
@@ -323,7 +323,7 @@
       <div class="kpi-desc">OpenMM/PROPKA across 11 cryo-EM states shows TRPM8 His667 upshifts to <strong>7.05</strong> in desensitized 9VNA (matching pH<sub>1/2</sub> = 7.13), menthol drops His845 to <strong>3.22–4.23</strong>, and TMBIM5 Asp325 sits at <strong>9.60</strong>.</div>
     </div>
     <div class="kpi vi">
-      <div><span class="kpi-val">10 Figures</span><span class="kpi-unit">&bull; 216 Citations</span></div>
+      <div><span class="kpi-val">10 Figures</span><span class="kpi-unit">&bull; 217 Citations</span></div>
       <div class="kpi-desc">Full 6-paradigm dialectics, 6-ODE rival &amp; 7-ODE C-fiber swelling models, plus Appendix A Appalachian hypobaric/condensation T<sub>eff,M8</sub> calculator.</div>
     </div>
   </div>
@@ -350,7 +350,7 @@
       </div>
     </div>
     <div class="callout">
-      <strong>Chapter-Scale Theoretical Scope, Atomistic / C-Fiber Rigor &amp; Appendix A Mountain Psychrometrics (v2.6):</strong> Anchored in <strong>216 peer-reviewed studies</strong>, this synthesis steelmans all six rival paradigms with complete multi-point rebuttals (Table 5), 6-ODE dynamical benchmarks (Figure 7), empirical OpenMM Amber14/OBC2 + PROPKA 3.5 electrostatics across 11 cryo-EM TRPM8 states and TMBIM5 (Figure 8, Tables 6–7), a 7-state model of the healthy vs. diseased peripheral C-fiber microenvironment (Figure 9, Table 9), and an Appendix A barometric/condensation transport model defining the zero-free-parameter <strong>TRPM8 Neuro-Effective Temperature (T<sub>eff,M8</sub>)</strong> across an Appalachian treeline-to-wet-canopy transect (Figure 10, Table 10), paired with seven Popperian refutation protocols (Table 8).
+      <strong>Chapter-Scale Theoretical Scope, Atomistic / C-Fiber Rigor &amp; Appendix A Mountain Psychrometrics (v2.6):</strong> Anchored in <strong>217 peer-reviewed studies</strong>, this synthesis steelmans all six rival paradigms with complete multi-point rebuttals (Table 5), 6-ODE dynamical benchmarks (Figure 7), empirical OpenMM Amber14/OBC2 + PROPKA 3.5 electrostatics across 11 cryo-EM TRPM8 states and TMBIM5 (Figure 8, Tables 6–7), a 7-state model of the healthy vs. diseased peripheral C-fiber microenvironment (Figure 9, Table 9), and an Appendix A barometric/condensation transport model defining the zero-free-parameter <strong>TRPM8 Neuro-Effective Temperature (T<sub>eff,M8</sub>)</strong> across an Appalachian treeline-to-wet-canopy transect (Figure 10, Table 10), paired with seven Popperian refutation protocols (Table 8).
     </div>
   </section>
 
@@ -364,6 +364,7 @@
 
     <div class="preset-bar" id="preset-bar">
       <button type="button" class="preset-btn active" data-preset="ctrl">1. Control Bursting (25 &deg;C, 50 nM Icilin)</button>
+      <button type="button" class="preset-btn" data-preset="icilin_warm">1b. 50 nM Icilin + Warming to 33 &deg;C (TRPM8 Closes &rarr; Stops)</button>
       <button type="button" class="preset-btn" data-preset="brock_dry">2. Warm Winter/Corneal Dryness (33 &deg;C, +89 mOsm)</button>
       <button type="button" class="preset-btn" data-preset="isothermal98">3. Isothermal +98 mOsm (33 &deg;C, Zero Cooling)</button>
       <button type="button" class="preset-btn" data-preset="skin_dry22">4. Dry-Primed Skin in 22 &deg;C Gel (+56 mOsm)</button>
@@ -1055,6 +1056,7 @@
   // ==================== EXACT 5-ODE BIOPHYSICAL INTEGRATOR (Equations 1-7) ====================
   const PRESETS = {
     ctrl:          { temp: 25.0, osm: 0,   icilin: 50,   menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, vhCal: 0 },
+    icilin_warm:   { temp: 33.0, osm: 0,   icilin: 50,   menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, vhCal: 0 },
     brock_dry:     { temp: 33.0, osm: 89,  icilin: 0,    menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, vhCal: 0 },
     isothermal98:  { temp: 33.0, osm: 98,  icilin: 0,    menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, vhCal: 0 },
     skin_dry22:    { temp: 22.0, osm: 56,  icilin: 0,    menthol: 0,  psi: 1.00, cal: 1.00, mcu: 1.00, perf: 0.00, bNav: false, bCal: false, vhM8: 0,   exprM8: 1.0, vhNav: 0,  kdMicu: 0.30, nMicu: 5.0, tmbim5: 1.0, vhCal: 0 },
