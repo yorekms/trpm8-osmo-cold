@@ -59,7 +59,9 @@ class RivalCondition:
     mcu_scale: float = 1.0
     micu1_kd_um: float = 0.30
     micu1_hill: float = 5.0
-    alpha_h_mito: float = 16.5     # Baseline TMBIM5-MICU1 H+ coupling (M1 = 16.5)
+    alpha_h_mito: float = 16.5     # Baseline TMBIM5-MICU1 H+ coupling (M1 = 16.5; M2 split = 11.8 + 3.2 NCLX)
+    alpha_h_nclx: float = 0.0      # Auxiliary H+-coupled NCLX/TMEM65 efflux gain (Fan 2025 Nature; Wasilewska 2026)
+    nclx_efflux_scale: float = 1.0 # Matrix Ca2+ efflux scale (NCLX/TMEM65 + TMBIM5; Zhang 2025; Garbincius 2025)
     alpha_h_pmca: float = 0.0      # Linear PMCA Ca2+/2H+ import gain (R1 / M2)
     hepes_buffer_fold: float = 1.0 # >1 models 50-100 mM intracellular HEPES patch-pipette pH clamp
     pmca_scale: float = 1.0        # <1 models selective PMCA inhibition (e.g. caloxin)
@@ -151,14 +153,18 @@ def run_6ode(cond: RivalCondition, fast_grid: bool = False) -> dict:
             * 0.50
             * (ca**cond.micu1_hill / (ca**cond.micu1_hill + cond.micu1_kd_um**cond.micu1_hill))
         )
-        J_mout = 0.075 * cm
+        J_mout = 0.075 * cond.nclx_efflux_scale * cm
 
         dca = k_rate * (Jin_m8 + Jin_cal - J_pmca - J_mcu + J_mout)
         dcm = k_rate * (J_mcu - J_mout)
 
-        # Combined proton dynamics: cooperative mitochondrial TMBIM5 + linear plasma-membrane PMCA
+        # Combined proton dynamics: fast cristae TMBIM5-MICU1 + auxiliary H+-coupled NCLX efflux + linear PMCA
         # Exogenous pipette HEPES buffer (B_HEPES) attenuates free d[H+]i excursions while pipette/NHE clears dh
-        j_h_in = (cond.alpha_h_mito * J_mcu + cond.alpha_h_pmca * max(0.0, J_pmca)) / cond.hepes_buffer_fold
+        j_h_in = (
+            cond.alpha_h_mito * J_mcu
+            + cond.alpha_h_nclx * J_mout
+            + cond.alpha_h_pmca * max(0.0, J_pmca)
+        ) / cond.hepes_buffer_fold
         ddh = k_rate * (j_h_in - dh / 11.0)
 
         s_inf = 1.0 / (1.0 + ((H0_nM + dh) / 74.0) ** 8)
@@ -402,22 +408,22 @@ def build_figure7(
     cols_d = [item[2] for item in m2_bench]
     y_pos = np.arange(len(labels_d))
 
-    bars = axD.barh(y_pos, amps_d, height=0.56, color=cols_d, edgecolor="#0f172a", linewidth=0.6, alpha=0.90)
+    bars = axD.barh(y_pos, amps_d, height=0.58, color=cols_d, edgecolor="#0f172a", linewidth=0.6, alpha=0.90)
     axD.set_yticks(y_pos)
-    axD.set_yticklabels(labels_d, fontsize=7.5, fontweight="bold", color="#1e293b")
+    axD.set_yticklabels(labels_d, fontsize=7.0, fontweight="bold", color="#1e293b")
     axD.invert_yaxis()
-    axD.set_xlim(0, 425)
+    axD.set_xlim(0, 445)
     axD.set_xlabel("Sustained Burst Osc. Amplitude (nM)", fontsize=8.5, fontweight="bold", color="#1e293b")
-    axD.set_title("D   Hybrid 6-ODE (M2): Falsification #6 Predictions", loc="left", fontsize=9.0, fontweight="bold", color="#0f172a", pad=7)
+    axD.set_title("D   Hybrid 6-ODE (M2 + NCLX-H⁺): Falsification #6", loc="left", fontsize=9.0, fontweight="bold", color="#0f172a", pad=7)
     for bar, pk, item in zip(bars, pks_d, m2_bench):
         w = bar.get_width()
         r_it = item[1]
         if w > 10.0:
             tag = f"{w:.0f} nM ({pk} bursts, pH {r_it['pH_min']:.2f})"
         else:
-            tag = f"0 bursts → Plateau ({r_it['ca_max']:.0f} nM, pH {r_it['pH_min']:.2f})"
+            tag = f"0 bursts → Plateau ({r_it['ca_max']:.0f} nM, cm {r_it['cm_mean']:.1f})"
         axD.text(w + 6.0, bar.get_y() + bar.get_height() / 2.0, tag,
-                 va="center", ha="left", fontsize=6.7, fontweight="bold", color="#0f172a")
+                 va="center", ha="left", fontsize=6.4, fontweight="bold", color="#0f172a")
 
     # ==================== PANEL E: STRUCTURAL ATOMIC DISTANCES (8BDC & AF-Q9H3K2) ====================
     axE = fig.add_subplot(gs[1, 1])
@@ -563,12 +569,14 @@ def main() -> None:
     print(f"Max sustained tail amp at n=1.0 (Linear PMCA): {np.max(amp_grid[0, :]):.1f} nM")
     print(f"Max sustained tail amp at n=5.0 (MICU1-TMBIM5): {np.max(amp_grid[-4, :]):.1f} nM")
 
-    print("\n=== 4. COUPLED HYBRID 6-ODE (M2) FALSIFICATION #6 BENCHMARK ===")
-    # M2 combines dominant TMBIM5-MICU1 H+ (alpha_h_mito=14.8) + physiological PMCA H+ (alpha_h_pmca=3.2) + basal PLCd PIP2 (k_plc=0.018)
+    print("\n=== 4. COUPLED HYBRID 6-ODE (M2: TMBIM5 + NCLX-H+ + PMCA + PIP2) FALSIFICATION #6 BENCHMARK ===")
+    # M2 combines dominant TMBIM5-MICU1 H+ (alpha_h_mito=11.8) + auxiliary H+-coupled NCLX/TMEM65 efflux (alpha_h_nclx=3.2; Fan 2025, Wasilewska 2026)
+    # + physiological PMCA H+ (alpha_h_pmca=3.2) + basal PLCd PIP2 (k_plc=0.018)
     m2_specs = [
-        ("M2 Hybrid WT", dict(), "#0284c7"),
-        ("+ diC₈-PIP₂ Clamp", dict(pip2_clamped=True), "#0d9488"),
+        ("M2 WT\n(TMBIM5+NCLX)", dict(), "#0284c7"),
+        ("+ diC₈-PIP₂\nClamp", dict(pip2_clamped=True), "#0d9488"),
         ("+ PMCA Block", dict(pmca_scale=0.55, alpha_h_pmca=0.0), "#7c3aed"),
+        ("TMBIM5 KO\n(NCLX Intact)", dict(alpha_h_mito=0.0, nclx_efflux_scale=0.72), "#b45309"),
         ("+ 50 mM HEPES", dict(hepes_buffer_fold=10.0), "#dc2626"),
         ("+ Ru360 (MCU)", dict(mcu_scale=0.03), "#ea580c"),
     ]
@@ -576,15 +584,20 @@ def main() -> None:
     for lbl, kw, col in m2_specs:
         base_kw = dict(
             temp_c=33.0, icilin_nm=0.0, delta_osm_mosm=98.0,
-            alpha_h_mito=14.8, alpha_h_pmca=3.2, k_plc=0.018,
+            alpha_h_mito=11.8, alpha_h_nclx=3.2, alpha_h_pmca=3.2, k_plc=0.018,
         )
         base_kw.update(kw)
         r = run_6ode(RivalCondition(lbl.replace("\n", " "), **base_kw))
         m2_bench.append((lbl, r, col))
         print(
             f"  {lbl.replace(chr(10), ' '):<42} -> Peaks={r['n_peaks']}, TailAmp={r['tail_amp']:5.1f} nM, "
-            f"CaMax={r['ca_max']:5.1f} nM, pHmin={r['pH_min']:.2f}, PIP2min={r['pip2_min']:.2f}"
+            f"CaMax={r['ca_max']:5.1f} nM, cmMean={r['cm_mean']:4.2f}, pHmin={r['pH_min']:.2f}, PIP2min={r['pip2_min']:.2f}"
         )
+    # Also verify Dual TMBIM5 KO + NCLX/TMEM65 block (Wasilewska 2026) & Fly 50% MICU1 knockdown rescue (L. Zhang 2025)
+    r_dual = run_6ode(RivalCondition("Dual TMBIM5+NCLX Block", temp_c=33.0, icilin_nm=0.0, delta_osm_mosm=98.0, alpha_h_mito=0.0, alpha_h_nclx=0.0, nclx_efflux_scale=0.35, alpha_h_pmca=3.2, k_plc=0.018))
+    r_fly = run_6ode(RivalCondition("TMBIM5 KO + 50% MICU1 KD", temp_c=33.0, icilin_nm=0.0, delta_osm_mosm=98.0, alpha_h_mito=0.0, alpha_h_nclx=3.2, nclx_efflux_scale=0.60, mcu_scale=0.45, alpha_h_pmca=3.2, k_plc=0.018))
+    print(f"  {'Dual TMBIM5 + NCLX Block (CGP-37157)':<42} -> Peaks={r_dual['n_peaks']}, CaMax={r_dual['ca_max']:5.1f} nM, cmMean={r_dual['cm_mean']:5.2f}, pHmin={r_dual['pH_min']:.2f}")
+    print(f"  {'TMBIM5 KO + 50% MICU1 KD (Fly Epistasis)':<42} -> Peaks={r_fly['n_peaks']}, CaMax={r_fly['ca_max']:5.1f} nM, cmMean={r_fly['cm_mean']:5.2f}, pHmin={r_fly['pH_min']:.2f}")
 
     print("\n=== 5. SINGLE-RESIDUE POINT-MUTANT KILL-SWITCH PREDICTIONS ===")
     mut_conds = {

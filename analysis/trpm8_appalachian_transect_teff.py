@@ -430,10 +430,10 @@ def render_eq_block6() -> Path:
 
     lines = [
         (
-            r"$D_v(T, P_b)\ =\ D_{v,0}\left(\dfrac{T}{T_0}\right)^{\!1.81}\!\left(\dfrac{P_0}{P_b}\right), \qquad "
-            r"L_R(P_b)\ =\ L_{R,0}\left(\dfrac{P_0}{P_b}\right), \qquad "
-            r"h_e(u_{\mathrm{rel}}, P_b)\ =\ L_{R,0}\,h_{c,0}\,u_{\mathrm{rel}}^{0.55}\left(\dfrac{P_0}{P_b}\right)^{\!0.45}$",
-            "(A1)", 9.5
+            r"$D_v(T, P_b)\ =\ D_{v,0}\left(\dfrac{T}{T_0}\right)^{\!1.81}\!\left(\dfrac{P_0}{P_b}\right), \quad "
+            r"h_c\ =\ h_{c,0}\,u_{\mathrm{rel}}^{0.55}\!\left(\dfrac{P_b}{P_0}\right)^{\!0.55}, \quad "
+            r"h_e\ =\ \dfrac{L_{R,0}P_0}{P_b}\,h_c\ =\ L_{R,0}h_{c,0}u_{\mathrm{rel}}^{0.55}\!\left(\dfrac{P_0}{P_b}\right)^{\!0.45}$",
+            "(A1)", 8.9
         ),
         (
             r"$R_{\mathrm{cl,eff}}(w_{\mathrm{cond}})\ =\ \dfrac{R_{\mathrm{cl,dry}}}{1 + \beta_{\mathrm{wet}}\,w_{\mathrm{cond}}}, \qquad "

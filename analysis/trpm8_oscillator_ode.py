@@ -44,9 +44,11 @@ class SimCondition:
     block_cal: bool = False       # 1 uM Nimodipine / Isradipine
     mito_psi: float = 1.0         # 1.0 = healthy; 0.05 = FCCP; 0.42 = metabolic derangement
     # Human genetics & MCU/MICU1/TMBIM5 molecular perturbation parameters (defaults preserve exact baseline):
-    trpm8_vh_shift_mv: float = 0.0   # e.g. -18 mV for human TRPM8 GoF (D665N / R30Q; Ghovanloo 2024, Gualdani 2021)
-    trpm8_expr_scale: float = 1.0    # e.g. 0.62 for human rs10166942[C] reduced DRG expression (Gavva 2019)
-    nav18_vh_shift_mv: float = 0.0   # e.g. -6 mV for human SCN10A GoF (I206M / G1662S; Ghovanloo 2026, Chidiac 2021)
+    trpm8_vh_shift_mv: float = 0.0   # e.g. -28 mV for human TRPM8 GoF (D665N / R30Q; Ghovanloo 2024, Gualdani 2021)
+    trpm8_expr_scale: float = 1.0    # e.g. 0.45 for human rs10166942[C] reduced DRG expression (Gavva 2019)
+    nav18_vh_shift_mv: float = 0.0   # Shift in Nav1.8 activation V1/2 (e.g. -1.5 mV window component in I206M; Ghovanloo 2026)
+    nav18_inact_shift_mv: float = 0.0  # Shift in Nav1.8 fast-inactivation V1/2 (+7.0 mV in human SCN10A G1662S; Han 2014, Vasylyev 2026)
+    nav18_inact_depth: float = 0.76  # Steady-state Nav1.8 inactivation depth (0.76 WT; 0.56 impaired in G1662S persistent current)
     mcu_scale: float = 1.0           # e.g. 0.05 for nociceptor MCU knockout (George et al. 2022)
     micu1_kd_um: float = 0.30        # ~300 nM MICU1 gatekeeper threshold; ~0.08 uM in human MICU1 LoF (MPXPS)
     micu1_hill: float = 5.0          # Cooperative MICU1 gating; reduced (~1.5) when MICU1 gate is lost
@@ -75,7 +77,15 @@ def trpm8_po(
     ltype_mode2: float = 0.0,
     s_ph: float = 1.0,
 ) -> tuple[float, float, float]:
-    vh = 2.0 + 5.0 * (temp_c - 25.0) - 0.72 * delta_osm + vh_shift_mv
+    # Bounded osmotic gating shift: linear (-0.72 mV/mOsm) across physiological tear/epidermal range
+    # [0, 120] mOsm/kg, saturating smoothly above +120 mOsm/kg so extreme barrier breach (+280 mOsm/kg)
+    # remains physically bounded (~-101 mV rather than -201 mV; Parra et al. 2014; Quallo et al. 2015).
+    delta_osm_eff = (
+        delta_osm / (1.0 + max(0.0, delta_osm - 120.0) / 160.0)
+        if delta_osm > 0.0
+        else delta_osm
+    )
+    vh = 2.0 + 5.0 * (temp_c - 25.0) - 0.72 * delta_osm_eff + vh_shift_mv
     # Chuang, Neuhausser & Julius (2004, Neuron) / Yin et al. (2019, Science):
     # Icilin requires both (i) a thermally permissive VSLD-pore conformation (closing above ~31-35 C
     # across all icilin concentrations) and (ii) cytosolic Ca2+ coordination at the S2-S3 VSLD pocket
@@ -145,8 +155,9 @@ def run_simulation(cond: SimCondition, fast_grid: bool = False) -> dict:
         peff = max(ps * s_eff, pm * (0.98 + 0.02 * s))
         I_M8 = g_M8_max * peff * (V - E_M8)
 
+        sh_inact = cond.nav18_inact_shift_mv if cond.nav18_inact_shift_mv != 0.0 else cond.nav18_vh_shift_mv
         m_nav = sigmoid((V + 34.0 - cond.nav18_vh_shift_mv) / 3.2) * (
-            1.0 - 0.76 * sigmoid((V + 16.0 - cond.nav18_vh_shift_mv) / 3.5)
+            1.0 - cond.nav18_inact_depth * sigmoid((V + 16.0 - sh_inact) / 3.5)
         )
         I_Nav = g_nav * m_nav * (V - E_Na)
 
@@ -552,7 +563,7 @@ def make_genetics_mcu_figure(gen_res: dict, out_path: Path) -> None:
     r_wt_25 = gen_res["wt_25C_25nM"]
     r_scn = gen_res["scn10a_gof_25C_25nM"]
     axC.plot(r_wt_25["t_min"], r_wt_25["ca_nM"], color="#64748b", lw=1.6, ls="--", label="WT Naᵥ1.8 [Ca²⁺]ᵢ")
-    axC.plot(r_scn["t_min"], r_scn["ca_nM"], color="#7c3aed", lw=2.0, label="SCN10A GoF I206M (−4 mV)")
+    axC.plot(r_scn["t_min"], r_scn["ca_nM"], color="#7c3aed", lw=2.0, label="SCN10A GoF G1662S (+7 mV inact)")
     axC.set_xlim(0, 7.0)
     axC.set_ylim(40, 620)
     axC.set_ylabel("[Ca²⁺]ᵢ (nM)", fontsize=8.8, fontweight="bold", color="#7c3aed")
@@ -632,7 +643,7 @@ def make_genetics_mcu_figure(gen_res: dict, out_path: Path) -> None:
         ("TRPM8 GoF\n(33°C +55)", r_gof["cm_mean"], r_gof["tail_amp"], "#ef4444", (1.65, 232)),
         ("rs10166942[C]\n(Protected)", r_rs["cm_mean"], r_rs["tail_amp"], "#0d9488", (1.45, 118)),
         ("MICU1 LoF\n(MPXPS)", r_micu1["cm_mean"], r_micu1["tail_amp"], "#0891b2", (3.65, 138)),
-        ("SCN10A GoF\n(I206M)", r_scn["cm_mean"], r_scn["tail_amp"], "#7c3aed", (4.85, 86)),
+        ("SCN10A GoF\n(G1662S)", r_scn["cm_mean"], r_scn["tail_amp"], "#7c3aed", (4.85, 86)),
         ("Diabetic / TMBIM5\n(Overload)", r_tmb["cm_mean"], r_tmb["tail_amp"], "#b91c1c", (5.72, 152)),
         ("Diabetic +\nMCU KO", r_ko["cm_mean"], r_ko["tail_amp"], "#16a34a", (0.95, 52)),
     ]
@@ -898,7 +909,7 @@ def main():
         "wt_33C_98mOsm": SimCondition("WT (33°C, +98 mOsm)", temp_c=33.0, delta_osm_mosm=98.0),
         "trpm8_rs10166942_33C_98mOsm": SimCondition("TRPM8 rs10166942[C] (0.45× expr, 33°C +98 mOsm)", temp_c=33.0, delta_osm_mosm=98.0, trpm8_expr_scale=0.45),
         "wt_25C_25nM": SimCondition("WT (25°C, 25 nM subthreshold)", temp_c=25.0, icilin_nm=25.0),
-        "scn10a_gof_25C_25nM": SimCondition("SCN10A GoF I206M/G1662S (−4 mV, 25°C 25 nM)", temp_c=25.0, icilin_nm=25.0, nav18_vh_shift_mv=-4.0),
+        "scn10a_gof_25C_25nM": SimCondition("SCN10A GoF G1662S/I206M (+7 mV inact, 25°C 25 nM)", temp_c=25.0, icilin_nm=25.0, nav18_vh_shift_mv=-1.5, nav18_inact_shift_mv=7.0, nav18_inact_depth=0.56),
         "wt_25C_50nM": SimCondition("WT Healthy Oscillatory (25°C, 50 nM)", temp_c=25.0, icilin_nm=50.0),
         "micu1_lof_25C_50nM": SimCondition("MICU1 LoF MPXPS (Kd=0.14 uM, n=1.8; 25°C 50 nM)", temp_c=25.0, icilin_nm=50.0, micu1_kd_um=0.14, micu1_hill=1.8),
         "tmbim5_uncoupled_25C_50nM": SimCondition("TMBIM5 H+-Uncoupled (gain=0.25; 25°C 50 nM)", temp_c=25.0, icilin_nm=50.0, tmbim5_h_coupling=0.25),
