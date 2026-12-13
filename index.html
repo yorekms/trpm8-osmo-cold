@@ -268,6 +268,181 @@
     font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
   }
   footer a { color: var(--sky); text-decoration: none; font-weight: 600; }
+
+  /* Top-level Portal vs Inline-Figures Typeset Reader Tabs */
+  .view-switcher {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 20px; padding: 8px; border-radius: 16px;
+    background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(56, 189, 248, 0.34);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+  }
+  .view-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .view-tab-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 11px; border: 1px solid transparent;
+    background: transparent; color: #cbd5e1; font-family: inherit; font-size: 13.5px; font-weight: 800;
+    cursor: pointer; transition: all .16s ease;
+  }
+  .view-tab-btn:hover { background: rgba(30, 41, 59, 0.85); color: #fff; border-color: rgba(56, 189, 248, 0.45); }
+  .view-tab-btn.active {
+    background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff;
+    box-shadow: 0 4px 16px rgba(2, 132, 199, 0.32);
+  }
+  .view-tab-badge {
+    font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2); color: #f0f9ff; letter-spacing: 0.03em;
+  }
+  .view-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .view-panel[hidden] { display: none !important; }
+
+  /* Inline Figures Typeset Manuscript Reader (Ocean-Sapphire Journal Theme) */
+  .paper-shell {
+    --p-bg: #fcfbf8; --p-surface: #ffffff; --p-tint: #eef6fb; --p-border: #bdd6e8;
+    --p-ink: #18222b; --p-muted: #4a5e6d; --p-brand: #0b3350; --p-accent: #0369a1;
+    --p-tbl-alt: #f3f9fd;
+    display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 22px; align-items: start;
+  }
+  .paper-shell.dark-paper {
+    --p-bg: #0b1322; --p-surface: #111c33; --p-tint: #10253a; --p-border: #243b55;
+    --p-ink: #e2e8f0; --p-muted: #94a3b8; --p-brand: #7dd3fc; --p-accent: #38bdf8;
+    --p-tbl-alt: #13223b;
+  }
+  @media (max-width: 960px) { .paper-shell { grid-template-columns: 1fr; } }
+
+  .paper-toc {
+    position: sticky; top: 16px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 15px; padding: 15px; max-height: calc(100vh - 36px); overflow-y: auto;
+  }
+  .paper-toc-title {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--sky); margin-bottom: 9px;
+  }
+  .paper-toc a {
+    display: block; padding: 4.5px 8px; border-radius: 7px; font-size: 12px; font-weight: 600;
+    color: #cbd5e1; text-decoration: none; line-height: 1.34; transition: .14s;
+  }
+  .paper-toc a:hover { background: rgba(56, 189, 248, 0.16); color: #fff; }
+  .paper-toc a.toc-sub { padding-left: 16px; font-size: 11.2px; font-weight: 500; color: var(--muted); }
+  .paper-toc-figs {
+    margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; gap: 4px;
+  }
+  .paper-toc-figs a {
+    display: inline-block; padding: 3px 7px; font-size: 10.6px; font-weight: 700;
+    background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.28); color: #7dd3fc;
+  }
+
+  .paper-article {
+    background: var(--p-bg); color: var(--p-ink); border: 1px solid var(--p-border);
+    border-radius: 18px; padding: clamp(22px, 3.6vw, 48px) clamp(20px, 4.2vw, 54px);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+    font-size: 16.4px; line-height: 1.72;
+  }
+  .paper-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding-bottom: 14px; margin-bottom: 22px; border-bottom: 2.5px solid var(--p-accent);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+  .paper-kicker { font-size: 11.4px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--p-accent); }
+  .paper-ctrl-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .paper-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px;
+    font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer; font-family: inherit;
+    background: var(--p-tint); color: var(--p-brand); border: 1px solid var(--p-border); transition: .15s;
+  }
+  .paper-btn:hover { filter: brightness(0.96); transform: translateY(-1px); }
+  .paper-btn.primary { background: #0369a1; color: #fff; border-color: #0369a1; }
+  .paper-article h1.pm-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: clamp(21px, 2.6vw, 30px); line-height: 1.24; font-weight: 800; color: var(--p-brand);
+    margin: 0 0 12px 0; letter-spacing: -0.02em;
+  }
+  .pm-author { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; font-size: 15px; font-weight: 700; color: var(--p-ink); margin-bottom: 4px; }
+  .pm-meta { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; font-size: 12.6px; color: var(--p-muted); line-height: 1.55; margin-bottom: 20px; }
+  .pm-meta a { color: var(--p-accent); text-decoration: none; font-weight: 600; }
+  .pm-meta a:hover { text-decoration: underline; }
+  .pm-box {
+    background: var(--p-tint); border: 1px solid var(--p-border); border-left: 4px solid var(--p-accent);
+    border-radius: 10px; padding: 16px 20px; margin-bottom: 18px; font-size: 15px; line-height: 1.65;
+  }
+  .pm-box.abs { background: var(--p-surface); border-left-color: var(--p-brand); }
+  .pm-box h2 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 13.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--p-brand); margin: 0 0 8px 0;
+  }
+  .pm-kw { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--p-border); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; font-size: 12.3px; color: var(--p-muted); }
+  .paper-article h2.pm-h1 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 20.5px; font-weight: 800; color: var(--p-brand);
+    margin: 34px 0 12px 0; padding-bottom: 6px; border-bottom: 1.5px solid var(--p-border); scroll-margin-top: 20px;
+  }
+  .paper-article h3.pm-h2 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 16.5px; font-weight: 800; color: var(--p-accent);
+    margin: 24px 0 8px 0; scroll-margin-top: 20px;
+  }
+  .paper-article h4.pm-h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 14.8px; font-weight: 800; color: var(--p-brand);
+    margin: 18px 0 6px 0; scroll-margin-top: 20px;
+  }
+  .paper-article p.pm-p { margin: 0 0 13px 0; }
+  .paper-article ul.pm-ul, .paper-article ol.pm-ol { margin: 0 0 14px 22px; }
+  .paper-article li { margin-bottom: 7px; }
+  .paper-article a.pm-xref { color: var(--p-accent); text-decoration: none; font-weight: 600; }
+  .paper-article a.pm-xref:hover { text-decoration: underline; }
+  .pm-eq-box {
+    margin: 16px 0; padding: 12px 18px; border-radius: 10px;
+    background: var(--p-tint); border: 1px solid var(--p-border);
+    overflow-x: auto; text-align: center;
+  }
+  figure.pm-fig {
+    margin: 26px 0; background: var(--p-surface); border: 1px solid var(--p-border);
+    border-radius: 12px; overflow: hidden; box-shadow: 0 6px 20px rgba(11, 51, 80, 0.09); scroll-margin-top: 20px;
+  }
+  .pm-fig-img-wrap {
+    background: #ffffff; padding: 14px; cursor: zoom-in; position: relative;
+    text-align: center; border-bottom: 1px solid var(--p-border);
+  }
+  .pm-fig-img-wrap img { max-width: 100%; height: auto; max-height: 700px; object-fit: contain; display: block; margin: 0 auto; }
+  .pm-fig-zoom {
+    position: absolute; bottom: 10px; right: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: rgba(11, 51, 80, 0.88); color: #fff;
+  }
+  figcaption.pm-figcap {
+    padding: 15px 20px 18px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 13px; line-height: 1.56; color: var(--p-ink);
+  }
+  .pm-figcap-title { font-size: 14.2px; font-weight: 800; color: var(--p-brand); margin-bottom: 6px; }
+  .pm-tbl-block {
+    margin: 24px 0; padding: 15px 17px; background: var(--p-surface);
+    border: 1px solid var(--p-border); border-radius: 12px; scroll-margin-top: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+  .pm-tbl-title { font-size: 13.8px; color: var(--p-muted); line-height: 1.5; margin-bottom: 10px; }
+  .pm-tbl-title strong.tnum { color: var(--p-brand); font-size: 14.4px; }
+  .pm-tbl-scroll { overflow-x: auto; }
+  table.pm-tbl { width: 100%; border-collapse: collapse; font-size: 12.1px; }
+  table.pm-tbl thead th {
+    background: #0b3350; color: #ffffff; padding: 8px 9px; text-align: left; font-weight: 700;
+    border-bottom: 2px solid #0369a1;
+  }
+  table.pm-tbl tbody td { padding: 7px 9px; border-bottom: 1px solid var(--p-border); color: var(--p-ink); vertical-align: top; line-height: 1.46; }
+  table.pm-tbl tbody tr:nth-child(even) { background: var(--p-tbl-alt); }
+  ul.pm-refs {
+    list-style: none; padding: 0; margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 12.2px; line-height: 1.52; columns: 2; column-gap: 26px;
+  }
+  @media (max-width: 780px) { ul.pm-refs { columns: 1; } }
+  ul.pm-refs li { margin-bottom: 7px; padding-left: 14px; text-indent: -14px; break-inside: avoid; color: var(--p-ink); }
+  ul.pm-refs a { color: var(--p-accent); text-decoration: none; word-break: break-word; }
+  ul.pm-refs a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -288,9 +463,11 @@
     <p class="sub">Unifying 90 years of peripheral cold-fiber burst electrophysiology (Zotterman, Hensel, Braun &amp; Sch&auml;fer; James A. Brock's guinea-pig and mouse corneal nerve-terminal corpus) with trans-epidermal stratum corneum water-activity leverage, keratinocyte-tunneled &amp; Remak-supported unmyelinated C-fiber microenvironment biophysics, depolarized-terminal L-type Ca<sub>v</sub>1.2/Ca<sub>v</sub>1.3 influx, TMBIM5–MICU1 mitochondrial Ca<sup>2+</sup>/H<sup>+</sup> gating, full 6-paradigm dialectical rebuttals, empirical OpenMM Amber14/OBC2 + PROPKA 3.5 electrostatics across 11 cryo-EM TRPM8 states and human TMBIM5, and Appendix A barometric/condensation psychrometrics defining the TRPM8 Neuro-Effective Temperature (T<sub>eff,M8</sub>).</p>
 
     <div class="pill-bar">
-      <a class="nav-pill featured" href="assets/TRPM8_Electro_Metabolic_Oscillator_Preprint_Yorek.pdf" target="_blank">&#x1F4C4; Read / Download Open Preprint PDF</a>
+      <a class="nav-pill featured" href="assets/TRPM8_Electro_Metabolic_Oscillator_Typeset_Yorek.pdf?v=20261213" target="_blank">&#x1F4D6; Typeset Edition (Inline Figures, PDF &middot; 54 pp)</a>
+      <a class="nav-pill bio" href="#inline-figures" id="hero-open-inline">&#x1F4C4; Read Inline Figures Tab</a>
+      <a class="nav-pill" href="assets/TRPM8_Electro_Metabolic_Oscillator_Preprint_Yorek.pdf" target="_blank">&#x1F4DD; Manuscript Export (PDF &middot; 93 pp)</a>
       <a class="nav-pill bio" href="viewer/index.html">&#x1F9EC; Launch 3D Space-Filling PDB Studio (4 Scenes)</a>
-      <a class="nav-pill bio" href="#simulator">&#x26A1; Interactive 5-ODE Oscillator Cockpit</a>
+      <a class="nav-pill bio" href="#simulator" id="hero-open-sim">&#x26A1; Interactive 5-ODE Oscillator Cockpit</a>
       <a class="nav-pill violet" href="app/index.html">&#x1F4F1; Launch Dew-Point VPD Mobile App</a>
       <a class="nav-pill" href="https://my-scientist.carrd.co" target="_blank" rel="noopener">&#x1F310; my-scientist.carrd.co</a>
       <a class="nav-pill" href="https://my-scientific-software.carrd.co" target="_blank" rel="noopener">&#x1F4BB; my-scientific-software.carrd.co</a>
@@ -301,6 +478,23 @@
     </div>
   </header>
 
+  <!-- TOP-LEVEL VIEW SWITCHER -->
+  <div class="view-switcher" role="tablist" aria-label="Portal views">
+    <div class="view-tabs">
+      <button type="button" class="view-tab-btn active" role="tab" aria-selected="true" id="tab-btn-portal" data-view="portal">
+        &#x26A1; Interactive Simulator &amp; Overview
+      </button>
+      <button type="button" class="view-tab-btn" role="tab" aria-selected="false" id="tab-btn-inline" data-view="inline-figures">
+        &#x1F4D6; Inline Figures <span class="view-tab-badge">Typeset Paper</span>
+      </button>
+    </div>
+    <div class="view-actions">
+      <a class="btn sky" style="padding:7px 13px;font-size:12px;" href="assets/TRPM8_Electro_Metabolic_Oscillator_Typeset_Yorek.pdf?v=20261213" target="_blank">&#x2B07; Typeset PDF (Inline Figures)</a>
+    </div>
+  </div>
+
+  <!-- VIEW 1: INTERACTIVE SIMULATOR & OVERVIEW -->
+  <div id="view-portal" class="view-panel">
   <nav class="jump-bar" aria-label="Section navigation">
     <span class="jump-lbl">Jump To:</span>
     <a href="#overview">Abstract &amp; Synthesis</a>
@@ -1043,10 +1237,13 @@
     <div class="dl-grid">
       <div class="dl-card">
         <div>
-          <h3>Open Preprint Manuscript (PDF, v2.8)</h3>
-          <p>Complete chapter-scale manuscript including Equations 1–9 &amp; A1–A3, Tables 1–10, Figures 1–10, full Section 4.2 Dialectics (incl. TMBIM5 + NCLX/TMEM65), OpenMM/PROPKA Electrostatics, Healthy vs. Diseased C-Fiber Microenvironment, Appendix A Mountain Psychrometrics, and all 258 peer-reviewed references.</p>
+          <h3>Typeset Preprint Manuscript (PDF, v2.8)</h3>
+          <p>Publication-grade XeLaTeX typeset edition with native vector equations (Eqs. 1–9 &amp; A1–A3), <strong>all 10 Figures inline</strong>, booktabs Tables 1–10 (wide tables in landscape), full Section 4.2 Dialectics, Appendix A Mountain Psychrometrics, and 258 clickable references.</p>
         </div>
-        <a class="btn sky" href="assets/TRPM8_Electro_Metabolic_Oscillator_Preprint_Yorek.pdf" target="_blank">&#x1F4C4; Download Preprint PDF</a>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a class="btn sky" href="assets/TRPM8_Electro_Metabolic_Oscillator_Typeset_Yorek.pdf?v=20261213" target="_blank">&#x1F4D6; Typeset Edition — Inline Figures (PDF, 54 pp)</a>
+          <a class="btn" href="assets/TRPM8_Electro_Metabolic_Oscillator_Preprint_Yorek.pdf" target="_blank">&#x1F4C4; Standard Manuscript Export (PDF, 93 pp)</a>
+        </div>
       </div>
       <div class="dl-card">
         <div>
@@ -1072,6 +1269,21 @@
   url     = {https://yorekms.github.io/trpm8-osmo-cold/}
 }</pre>
   </section>
+  </div><!-- /#view-portal -->
+
+  <!-- VIEW 2: INLINE FIGURES (TYPESET MANUSCRIPT READER) -->
+  <div id="view-inline-figures" class="view-panel" hidden>
+    <div class="paper-shell" id="paper-shell">
+      <aside class="paper-toc" aria-label="Manuscript contents">
+        <div class="paper-toc-title">Manuscript Outline</div>
+        <nav id="paper-toc-nav"><div style="color:var(--muted);font-size:12px;">Loading outline&hellip;</div></nav>
+        <div class="paper-toc-figs" id="paper-toc-figs"></div>
+      </aside>
+      <article class="paper-article" id="paper-article">
+        <div style="color:var(--p-muted);font-family:sans-serif;font-size:14px;">Loading typeset manuscript with inline figures &amp; equations&hellip;</div>
+      </article>
+    </div>
+  </div>
 
   <footer>
     <div>&copy; 2026 Matthew S. Yorek, M.S. &mdash; Department of Anesthesiology, University of Virginia &bull; Literature links include <a href="https://europepmc.org/" target="_blank" rel="noopener">Europe PMC</a> &amp; PubMed</div>
@@ -1725,6 +1937,299 @@
 
   updateAwCalc();
   applyPreset('ctrl');
+
+  // ==================== TOP-LEVEL VIEW SWITCHER & INLINE FIGURES TYPESET READER ====================
+  let trpm8PaperLoaded = false;
+  let katexPromise = null;
+  const viewPortal = document.getElementById('view-portal');
+  const viewInline = document.getElementById('view-inline-figures');
+  const tabBtnPortal = document.getElementById('tab-btn-portal');
+  const tabBtnInline = document.getElementById('tab-btn-inline');
+  const paperShell = document.getElementById('paper-shell');
+  const paperArticle = document.getElementById('paper-article');
+  const paperTocNav = document.getElementById('paper-toc-nav');
+  const paperTocFigs = document.getElementById('paper-toc-figs');
+
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function ensureKatex() {
+    if (window.renderMathInElement) return Promise.resolve(true);
+    if (katexPromise) return katexPromise;
+    katexPromise = new Promise(resolve => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';
+      document.head.appendChild(link);
+      const s1 = document.createElement('script');
+      s1.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js';
+      s1.onload = () => {
+        const s2 = document.createElement('script');
+        s2.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js';
+        s2.onload = () => resolve(true);
+        s2.onerror = () => resolve(false);
+        document.head.appendChild(s2);
+      };
+      s1.onerror = () => resolve(false);
+      document.head.appendChild(s1);
+    });
+    return katexPromise;
+  }
+
+  function mdInlineToHtml(raw, linkXrefs = true, isRef = false) {
+    const ph = [];
+    const put = v => { const k = 'ZZZMPH' + ph.length + 'ZZZ'; ph.push([k, v]); return k; };
+
+    let s = String(raw || '');
+    // 1. Protect $...$ inline math spans verbatim for KaTeX auto-render
+    s = s.replace(/(?<!\$)\$(?!\$)(.+?)(?<!\$)\$(?!\$)/g, m => put(escHtml(m)));
+    // 2. Protect inline `code`
+    s = s.replace(/`([^`]+)`/g, (_, c) => put('<code>' + escHtml(c) + '</code>'));
+    // 3. Protect bare URLs, DOIs, PMIDs
+    s = s.replace(/https?:\/\/\S+/g, m => {
+      const url = m.replace(/[.,;)]+$/, '');
+      const trail = m.slice(url.length);
+      return put('<a href="' + escHtml(url) + '" target="_blank" rel="noopener">' + escHtml(url.replace(/^https?:\/\//, '')) + '</a>') + trail;
+    });
+    s = s.replace(/doi:(10\.\S+)/g, (_, d) => {
+      const clean = d.replace(/[.,;)]+$/, '');
+      const trail = d.slice(clean.length);
+      return put('<a href="https://doi.org/' + escHtml(clean) + '" target="_blank" rel="noopener">doi:' + escHtml(clean) + '</a>') + trail;
+    });
+    if (isRef) {
+      s = s.replace(/PMID:\s*(\d+)/g, (_, p) => put('<a href="https://pubmed.ncbi.nlm.nih.gov/' + p + '/" target="_blank" rel="noopener">PMID: ' + p + '</a>'));
+    }
+
+    function fmtPlain(seg) {
+      let t = escHtml(seg);
+      if (linkXrefs) {
+        t = t.replace(/\b(Figures?\s+)(10|[1-9])([A-H](?:[–\-][A-H])?)?\b/g, '<a class="pm-xref" href="#pm-fig-$2">$1$2$3</a>');
+        t = t.replace(/\b(Tables?\s+)(10|[1-9])\b/g, '<a class="pm-xref" href="#pm-table-$2">$1$2</a>');
+      }
+      return t;
+    }
+    function fmtItal(seg) {
+      return seg.replace(/(?<!\*)\*(?!\s)([^*\n]+?)(?<!\s)\*(?!\*)/g, (_, inner) => put('<em>' + fmtPlain(inner) + '</em>'));
+    }
+    // Parse **bold** allowing nested *italic* (including ***TRPM8* ...**)
+    let out = '', i = 0;
+    while (i < s.length) {
+      if (s.startsWith('**', i)) {
+        const end = s.indexOf('**', i + 2);
+        if (end !== -1) {
+          out += put('<strong>' + fmtPlain(fmtItal(s.slice(i + 2, end))) + '</strong>');
+          i = end + 2;
+          continue;
+        }
+      }
+      out += s[i++];
+    }
+    out = fmtPlain(fmtItal(out));
+    for (let pass = 0; pass < 4; pass++) {
+      let changed = false;
+      for (const [k, v] of ph) {
+        if (out.includes(k)) { out = out.split(k).join(v); changed = true; }
+      }
+      if (!changed) break;
+    }
+    return out;
+  }
+
+  function renderInlineFig(fig) {
+    return '<figure class="pm-fig" id="pm-fig-' + fig.num + '">' +
+      '<div class="pm-fig-img-wrap" data-pm-src="' + escHtml(fig.image) + '" data-pm-cap="' + escHtml('Figure ' + fig.num + '. ' + fig.title) + '">' +
+        '<img src="' + escHtml(fig.image) + '" alt="Figure ' + fig.num + ': ' + escHtml(fig.title) + '" loading="lazy">' +
+        '<span class="pm-fig-zoom">&#x1F50D; Click to zoom</span>' +
+      '</div>' +
+      '<figcaption class="pm-figcap">' +
+        '<div class="pm-figcap-title">Figure ' + fig.num + '. ' + mdInlineToHtml(fig.title, false) + '.</div>' +
+        '<div>' + mdInlineToHtml(fig.legend, true) + '</div>' +
+      '</figcaption></figure>';
+  }
+
+  function renderInlineTbl(tb) {
+    return '<div class="pm-tbl-block" id="pm-table-' + tb.num + '">' +
+      '<div class="pm-tbl-title"><strong class="tnum">Table ' + tb.num + '.</strong> ' + mdInlineToHtml(tb.caption, true) + '</div>' +
+      '<div class="pm-tbl-scroll"><table class="pm-tbl"><thead><tr>' +
+      tb.headers.map(h => '<th>' + mdInlineToHtml(h, false) + '</th>').join('') +
+      '</tr></thead><tbody>' +
+      tb.rows.map(r => '<tr>' + r.map(c => '<td>' + mdInlineToHtml(c, true) + '</td>').join('') + '</tr>').join('') +
+      '</tbody></table></div></div>';
+  }
+
+  function renderTrpm8Paper(data) {
+    const figs = data.figures || {};
+    const anchorToFig = {};
+    Object.values(figs).forEach(f => { anchorToFig[f.anchor_heading] = f; });
+
+    const sigParas = [], absParas = [], bodyBlocks = [];
+    let mode = null;
+    (data.blocks || []).forEach(b => {
+      if (b.type === 'heading' && b.text === 'Significance Statement') { mode = 'sig'; return; }
+      if (b.type === 'heading' && b.text === 'Abstract') { mode = 'abs'; return; }
+      if (b.type === 'heading') { mode = 'body'; bodyBlocks.push(b); return; }
+      if (mode === 'sig' && b.type === 'paragraph') sigParas.push(b.text);
+      else if (mode === 'abs' && b.type === 'paragraph') absParas.push(b.text);
+      else bodyBlocks.push(b);
+    });
+
+    const tocItems = ['<a href="#pm-sig">Significance &amp; Abstract</a>'];
+    let html = '<div class="paper-toolbar">' +
+      '<div class="paper-kicker">Typeset Edition &middot; Inline Figures 1&ndash;10, Equations 1&ndash;9 &amp; A1&ndash;A3, Tables 1&ndash;10</div>' +
+      '<div class="paper-ctrl-group">' +
+        '<button type="button" class="paper-btn" id="pm-theme-toggle">&#x1F319; Dark Reader</button>' +
+        '<a class="paper-btn primary" href="assets/TRPM8_Electro_Metabolic_Oscillator_Typeset_Yorek.pdf?v=20261213" target="_blank">&#x2B07; Download Typeset PDF (54 pp)</a>' +
+      '</div></div>' +
+      '<h1 class="pm-title">' + escHtml(data.title) + '</h1>' +
+      '<div class="pm-author">Matthew S. Yorek, M.S.<sup>1,*</sup></div>' +
+      '<div class="pm-meta"><sup>1</sup>Department of Anesthesiology, University of Virginia, Charlottesville, VA, USA<br>' +
+        '<strong>*Correspondence:</strong> <a href="mailto:yorekms@gmail.com">yorekms@gmail.com</a> &middot; ' +
+        '<strong>ORCID:</strong> <a href="https://orcid.org/0000-0002-4737-9367" target="_blank" rel="noopener">0000-0002-4737-9367</a> &middot; ' +
+        '<strong>Category:</strong> bioRxiv &mdash; Neuroscience / Biophysics' +
+      '</div>' +
+      '<div class="pm-box" id="pm-sig"><h2>Significance Statement</h2>' +
+        sigParas.map(p => '<p class="pm-p" style="margin-bottom:0;">' + mdInlineToHtml(p, false) + '</p>').join('') +
+      '</div>' +
+      '<div class="pm-box abs" id="pm-abs"><h2>Abstract</h2>' +
+        absParas.map(p => '<p class="pm-p">' + mdInlineToHtml(p, false) + '</p>').join('') +
+        '<div class="pm-kw"><strong>Keywords:</strong> ' + escHtml((data.meta || {}).keywords || '') + '.</div>' +
+      '</div>';
+
+    let pendingFig = null, pendingLevel = null;
+    const flushFig = () => {
+      if (pendingFig) { html += renderInlineFig(pendingFig); pendingFig = null; pendingLevel = null; }
+    };
+
+    let hCounter = 0;
+    bodyBlocks.forEach(b => {
+      if (b.type === 'heading') {
+        if (pendingFig && b.level <= pendingLevel) flushFig();
+        const hid = 'pm-h-' + (++hCounter);
+        const hHtml = mdInlineToHtml(b.text, false);
+        const shortLabel = b.text.replace(/\$[^$]+\$/g, '').replace(/\*/g, '').trim();
+        if (b.level === 2) {
+          tocItems.push('<a href="#' + hid + '">' + escHtml(shortLabel.slice(0, 44)) + (shortLabel.length > 44 ? '&hellip;' : '') + '</a>');
+          html += '<h2 class="pm-h1" id="' + hid + '">' + hHtml + '</h2>';
+        } else if (b.level === 3) {
+          tocItems.push('<a class="toc-sub" href="#' + hid + '">' + escHtml(shortLabel.slice(0, 40)) + (shortLabel.length > 40 ? '&hellip;' : '') + '</a>');
+          html += '<h3 class="pm-h2" id="' + hid + '">' + hHtml + '</h3>';
+        } else {
+          html += '<h4 class="pm-h3" id="' + hid + '">' + hHtml + '</h4>';
+        }
+        for (const [prefix, fObj] of Object.entries(anchorToFig)) {
+          if ((b.raw_prefix || '').startsWith(prefix)) { pendingFig = fObj; pendingLevel = b.level; break; }
+        }
+      } else if (b.type === 'figure_index_placeholder') {
+        flushFig();
+        tocItems.push('<a href="#pm-fig-index">6. Index of Inline Figures</a>');
+        html += '<h2 class="pm-h1" id="pm-fig-index">6. Index of Inline Figures</h2><ul class="pm-ul">' +
+          Object.keys(figs).sort((a,b) => Number(a)-Number(b)).map(k =>
+            '<li><a class="pm-xref" href="#pm-fig-' + k + '"><strong>Figure ' + k + '.</strong> ' + mdInlineToHtml(figs[k].title, false) + '</a></li>'
+          ).join('') + '</ul>';
+      } else if (b.type === 'paragraph') {
+        html += '<p class="pm-p">' + mdInlineToHtml(b.text, true) + '</p>';
+      } else if (b.type === 'equation') {
+        html += '<div class="pm-eq-box">' + escHtml(b.raw) + '</div>';
+      } else if (b.type === 'table') {
+        html += renderInlineTbl(b);
+      } else if (b.type === 'olist') {
+        html += '<ol class="pm-ol">' + b.items.map(it => '<li>' + mdInlineToHtml(it, true) + '</li>').join('') + '</ol>';
+      } else if (b.type === 'ulist') {
+        html += '<ul class="pm-ul">' + b.items.map(it => {
+          let sub = '';
+          if (it.subitems && it.subitems.length) {
+            sub = '<ol class="pm-ol" style="margin-top:6px;">' + it.subitems.map(si => '<li>' + mdInlineToHtml(si, true) + '</li>').join('') + '</ol>';
+          }
+          return '<li>' + mdInlineToHtml(it.text, true) + sub + '</li>';
+        }).join('') + '</ul>';
+      }
+    });
+    flushFig();
+
+    const refs = data.references || [];
+    tocItems.push('<a href="#pm-references">References (' + refs.length + ')</a>');
+    html += '<h2 class="pm-h1" id="pm-references">References (' + refs.length + ' Peer-Reviewed Studies)</h2><ul class="pm-refs">' +
+      refs.map(r => '<li>' + mdInlineToHtml(r, false, true) + '</li>').join('') + '</ul>';
+
+    paperArticle.innerHTML = html;
+    paperTocNav.innerHTML = tocItems.join('');
+    paperTocFigs.innerHTML =
+      Object.keys(figs).sort((a,b) => Number(a)-Number(b)).map(k => '<a href="#pm-fig-' + k + '">Fig ' + k + '</a>').join('') +
+      [1,2,3,4,5,6,7,8,9,10].map(t => '<a href="#pm-table-' + t + '">Tab ' + t + '</a>').join('');
+
+    paperArticle.querySelectorAll('[data-pm-src]').forEach(el => {
+      el.addEventListener('click', () => {
+        lbImg.src = el.getAttribute('data-pm-src');
+        lbCap.textContent = el.getAttribute('data-pm-cap') || '';
+        lb.classList.add('open');
+      });
+    });
+    const themeBtn = document.getElementById('pm-theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const isDark = paperShell.classList.toggle('dark-paper');
+        themeBtn.innerHTML = isDark ? '&#x2600; Paper Light' : '&#x1F319; Dark Reader';
+      });
+    }
+    ensureKatex().then(ok => {
+      if (ok && window.renderMathInElement) {
+        window.renderMathInElement(paperArticle, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  }
+
+  function loadTrpm8InlineOnce() {
+    if (trpm8PaperLoaded) return;
+    trpm8PaperLoaded = true;
+    fetch('assets/trpm8_inline_manuscript.json?v=20261213')
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(renderTrpm8Paper)
+      .catch(err => {
+        trpm8PaperLoaded = false;
+        paperArticle.innerHTML = '<div style="color:#be123c;font-family:sans-serif;">Failed to load inline manuscript: ' + escHtml(err.message) + '</div>';
+      });
+  }
+
+  function setPortalView(view, updateUrl = true) {
+    const isInline = (view === 'inline-figures');
+    viewPortal.hidden = isInline;
+    viewInline.hidden = !isInline;
+    tabBtnPortal.classList.toggle('active', !isInline);
+    tabBtnPortal.setAttribute('aria-selected', String(!isInline));
+    tabBtnInline.classList.toggle('active', isInline);
+    tabBtnInline.setAttribute('aria-selected', String(isInline));
+    if (isInline) loadTrpm8InlineOnce();
+    else { updateAwCalc(); runAndRender(); }
+    if (updateUrl && history.replaceState) {
+      const targetHash = isInline ? '#inline-figures' : '';
+      history.replaceState(null, '', location.pathname + location.search + targetHash);
+    }
+  }
+
+  tabBtnPortal.addEventListener('click', () => setPortalView('portal'));
+  tabBtnInline.addEventListener('click', () => setPortalView('inline-figures'));
+  const heroInlineBtn = document.getElementById('hero-open-inline');
+  if (heroInlineBtn) {
+    heroInlineBtn.addEventListener('click', e => {
+      e.preventDefault();
+      setPortalView('inline-figures');
+      viewInline.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  const heroSimBtn = document.getElementById('hero-open-sim');
+  if (heroSimBtn) {
+    heroSimBtn.addEventListener('click', () => setPortalView('portal', false));
+  }
+  if (new URLSearchParams(location.search).get('view') === 'inline-figures' || location.hash === '#inline-figures' || location.hash.startsWith('#pm-')) {
+    setPortalView('inline-figures', false);
+  }
 })();
 </script>
 <script src="https://yorekms.github.io/deep-dive-podcasts/hub/hub-nav.js" data-standalone-bar="1" defer></script>

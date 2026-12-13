@@ -7,3 +7,4 @@ Thumbs.db
 *.zip
 # Raw full-resolution microscopy stock (remove rule if publishing raw inputs on GitHub)
 analysis/assets/
+docs/_build_trpm8/
