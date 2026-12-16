@@ -84,13 +84,48 @@ FIGURE_MAP = {
         "leg_fs": r"\fontsize{7.1pt}{9.0pt}\selectfont",
     },
     9: {
+        "file": "analysis/outputs/fig9_explicit_md_m8c_tmbim5_proton_cannon_40ns.png",
+        "anchor_heading": "#### 4.2.9",
+        "max_h": "4.35in",
+        "float_spec": "p",
+        "leg_fs": r"\fontsize{7.1pt}{9.0pt}\selectfont",
+    },
+    10: {
+        "file": "analysis/outputs/fig10_explicit_md_m8a_trpm8_dual_histidine_menthol_80ns.png",
+        "anchor_heading": "#### 4.2.9",
+        "max_h": "4.35in",
+        "float_spec": "p",
+        "leg_fs": r"\fontsize{7.1pt}{9.0pt}\selectfont",
+    },
+    11: {
+        "file": "analysis/outputs/fig11_explicit_md_postlasik_d665n_thermal_arrest_160ns.png",
+        "anchor_heading": "#### 4.2.9",
+        "max_h": "4.35in",
+        "float_spec": "p",
+        "leg_fs": r"\fontsize{7.1pt}{9.0pt}\selectfont",
+    },
+    12: {
         "file": "analysis/outputs/fig9_cfiber_microenvironment.png",
         "anchor_heading": "#### 4.4.2",
         "max_h": "4.15in",
         "float_spec": "p",
         "leg_fs": r"\fontsize{7.0pt}{8.9pt}\selectfont",
     },
-    10: {
+    13: {
+        "file": "analysis/outputs/fig13_llps_scaffold_client_interaction_matrix_and_3d_model.png",
+        "anchor_heading": "#### 4.4.3",
+        "max_h": "4.45in",
+        "float_spec": "p",
+        "leg_fs": r"\fontsize{7.0pt}{8.9pt}\selectfont",
+    },
+    14: {
+        "file": "analysis/outputs/fig14_suite_m8d_empirical_26job_coacervate_and_epitope_md.png",
+        "anchor_heading": "#### 4.4.3",
+        "max_h": "4.45in",
+        "float_spec": "p",
+        "leg_fs": r"\fontsize{7.0pt}{8.9pt}\selectfont",
+    },
+    15: {
         "file": "analysis/outputs/fig10_appalachian_teff_transect.png",
         "anchor_heading": "## Appendix A.",
         "max_h": "4.05in",
@@ -101,16 +136,21 @@ FIGURE_MAP = {
 
 # Table column geometry configs: (use_landscape, col_ratios, font_pt, leading_pt, tabcolsep_pt, use_longtable)
 TABLE_LAYOUTS = {
-    1: (False, [0.18, 0.24, 0.58], 7.7, 9.8, 4.8, True),
-    2: (False, [0.22, 0.09, 0.09, 0.12, 0.18, 0.30], 7.4, 9.4, 4.0, False),
-    3: (False, [0.27, 0.08, 0.13, 0.11, 0.09, 0.32], 7.4, 9.4, 4.0, True),
-    4: (True,  [0.18, 0.14, 0.07, 0.09, 0.08, 0.08, 0.07, 0.29], 7.8, 9.9, 4.2, False),
-    5: (False, [0.04, 0.17, 0.21, 0.28, 0.30], 7.2, 9.2, 4.0, True),
-    6: (True,  [0.11, 0.16, 0.07, 0.10, 0.11, 0.07, 0.10, 0.28], 7.5, 9.5, 3.8, True),
-    7: (False, [0.18, 0.21, 0.08, 0.09, 0.09, 0.09, 0.26], 7.2, 9.2, 3.8, False),
-    8: (False, [0.04, 0.15, 0.21, 0.24, 0.26, 0.10], 7.2, 9.2, 3.8, True),
-    9: (True,  [0.16, 0.21, 0.07, 0.08, 0.11, 0.08, 0.08, 0.21], 7.6, 9.7, 4.0, False),
-    10: (True, [0.15, 0.11, 0.10, 0.11, 0.12, 0.12, 0.07, 0.22], 7.6, 9.7, 4.0, False),
+    1:  (False, [0.18, 0.24, 0.58], 7.7, 9.8, 4.8, True),
+    2:  (False, [0.22, 0.09, 0.09, 0.12, 0.18, 0.30], 7.4, 9.4, 4.0, False),
+    3:  (False, [0.27, 0.08, 0.13, 0.11, 0.09, 0.32], 7.4, 9.4, 4.0, True),
+    4:  (True,  [0.18, 0.14, 0.07, 0.09, 0.08, 0.08, 0.07, 0.29], 7.8, 9.9, 4.2, False),
+    5:  (False, [0.04, 0.17, 0.21, 0.28, 0.30], 7.2, 9.2, 4.0, True),
+    6:  (True,  [0.11, 0.16, 0.07, 0.10, 0.11, 0.07, 0.10, 0.28], 7.5, 9.5, 3.8, True),
+    7:  (False, [0.18, 0.21, 0.08, 0.09, 0.09, 0.09, 0.26], 7.2, 9.2, 3.8, False),
+    8:  (True,  [0.17, 0.11, 0.05, 0.08, 0.11, 0.08, 0.13, 0.27], 7.0, 8.9, 3.2, True),
+    9:  (True,  [0.22, 0.13, 0.12, 0.12, 0.09, 0.14, 0.18], 7.2, 9.2, 3.4, True),
+    10: (False, [0.04, 0.15, 0.21, 0.24, 0.26, 0.10], 7.2, 9.2, 3.8, True),
+    11: (True,  [0.16, 0.21, 0.07, 0.08, 0.11, 0.08, 0.08, 0.21], 7.6, 9.7, 4.0, False),
+    12: (True,  [0.16, 0.18, 0.14, 0.15, 0.14, 0.23], 7.1, 9.1, 3.5, True),
+    13: (True,  [0.15, 0.11, 0.08, 0.07, 0.09, 0.12, 0.14, 0.24], 7.1, 9.1, 3.4, True),
+    14: (True,  [0.17, 0.16, 0.21, 0.19, 0.27], 7.3, 9.3, 3.8, True),
+    15: (True,  [0.15, 0.11, 0.10, 0.11, 0.12, 0.12, 0.07, 0.22], 7.6, 9.7, 4.0, False),
 }
 
 
@@ -145,14 +185,63 @@ def md_inline_to_tex(text: str, link_xrefs: bool = True, is_ref: bool = False) -
     def repl_math(m):
         inner = m.group(1)
         # Ensure Unicode math inside $...$ is safe
-        inner = inner.replace("–", r"\text{--}").replace("−", "-").replace("°", r"^\circ ")
+        math_uni = {
+            "–": r"\text{--}",
+            "−": "-",
+            "°": r"^\circ ",
+            "±": r"\pm ",
+            "×": r"\times ",
+            "→": r"\to ",
+            "↔": r"\leftrightarrow ",
+            "≤": r"\le ",
+            "≥": r"\ge ",
+            "≈": r"\approx ",
+            "Å": r"\text{\AA}",
+            "µ": r"\mu ",
+            "α": r"\alpha ",
+            "β": r"\beta ",
+            "δ": r"\delta ",
+            "Δ": r"\Delta ",
+        }
+        for k, v in math_uni.items():
+            inner = inner.replace(k, v)
         return put("$" + inner + "$")
 
     text = re.sub(r"(?<!\$)\$(?!\$)(.+?)(?<!\$)\$(?!\$)", repl_math, text)
 
-    # 2. Protect inline `code`
+    # 2. Protect inline `code` (escape TeX + safe Unicode + allow line-breaks on _ and / in narrow table cols)
     def repl_code(m):
-        return put(r"\texttt{" + escape_tex_text(m.group(1)) + "}")
+        c = escape_tex_text(m.group(1))
+        code_uni = {
+            "°": r"\textdegree{}",
+            "±": r"$\pm$",
+            "µ": r"$\mu$",
+            "×": r"$\times$",
+            "→": r"$\to$",
+            "↔": r"$\leftrightarrow$",
+            "−": r"$-$",
+            "≈": r"$\approx$",
+            "≤": r"$\le$",
+            "≥": r"$\ge$",
+            "Δ": r"$\Delta$",
+            "α": r"$\alpha$",
+            "β": r"$\beta$",
+            "δ": r"$\delta$",
+            "⁰": r"\textsuperscript{0}",
+            "¹": r"\textsuperscript{1}",
+            "²": r"\textsuperscript{2}",
+            "⁴": r"\textsuperscript{4}",
+            "⁶": r"\textsuperscript{6}",
+            "⁸": r"\textsuperscript{8}",
+            "⁺": r"\textsuperscript{+}",
+            "⁻": r"\textsuperscript{$-$}",
+            "–": "--",
+            "—": "---",
+        }
+        for k, v in code_uni.items():
+            c = c.replace(k, v)
+        c = c.replace(r"\_", r"\_\allowbreak{}").replace("/", r"/\allowbreak{}")
+        return put(r"\texttt{" + c + "}")
 
     text = re.sub(r"`([^`]+)`", repl_code, text)
 
@@ -218,25 +307,37 @@ def md_inline_to_tex(text: str, link_xrefs: bool = True, is_ref: bool = False) -
             "µ": r"$\mu$",
             "×": r"$\times$",
             "→": r"$\to$",
+            "↔": r"$\leftrightarrow$",
             "−": r"$-$",
             "≈": r"$\approx$",
+            "≤": r"$\le$",
+            "≥": r"$\ge$",
             "Δ": r"$\Delta$",
+            "α": r"$\alpha$",
             "β": r"$\beta$",
             "δ": r"$\delta$",
+            "⁰": r"\textsuperscript{0}",
+            "¹": r"\textsuperscript{1}",
+            "²": r"\textsuperscript{2}",
+            "⁴": r"\textsuperscript{4}",
+            "⁶": r"\textsuperscript{6}",
+            "⁸": r"\textsuperscript{8}",
+            "⁺": r"\textsuperscript{+}",
+            "⁻": r"\textsuperscript{$-$}",
             "–": "--",
             "—": "---",
         }
         for k, v in uni.items():
             s = s.replace(k, v)
         if do_xrefs:
-            # Clickable internal cross-references to Figures 1..10 and Tables 1..10
+            # Clickable internal cross-references to Figures 1..15 and Tables 1..15
             s = re.sub(
-                r"\b(Figures?\s+)(10|[1-9])([A-H](?:--[A-H])?)?\b",
+                r"\b(Figures?\s+)(1[0-5]|[1-9])([A-H](?:--[A-H])?)?\b",
                 lambda m: f"\\hyperref[fig:{m.group(2)}]{{{m.group(1)}{m.group(2)}{m.group(3) or ''}}}",
                 s,
             )
             s = re.sub(
-                r"\b(Tables?\s+)(10|[1-9])\b",
+                r"\b(Tables?\s+)(1[0-5]|[1-9])\b",
                 lambda m: f"\\hyperref[tab:{m.group(2)}]{{{m.group(1)}{m.group(2)}}}",
                 s,
             )
@@ -396,6 +497,13 @@ def parse_markdown(md_text: str) -> dict:
         if in_references:
             if s.startswith("- "):
                 references.append(s[2:].strip())
+            i += 1
+            continue
+
+        # Inline Markdown figure tag ![Figure N...](...) -> emit inline figure marker
+        m_img = re.match(r"^!\[Figure\s+(\d+)\b[^\]]*\]\([^)]+\)$", s)
+        if m_img:
+            blocks.append({"type": "inline_figure", "num": int(m_img.group(1))})
             i += 1
             continue
 
@@ -613,9 +721,12 @@ def build_latex(parsed: dict) -> str:
         else:
             body_blocks.append(b)
 
-    # Determine where each Figure 1..10 should be injected (at end of its anchor heading's section!)
-    # Map heading raw_prefix -> figure numbers to emit right before the NEXT heading of same/higher level
-    anchor_to_fig = {cfg["anchor_heading"]: fnum for fnum, cfg in FIGURE_MAP.items()}
+    # Determine which figures are already emitted via explicit inline_figure blocks vs. section-end anchors
+    inline_fig_nums = {b["num"] for b in body_blocks if b["type"] == "inline_figure"}
+    anchor_to_figs = {}
+    for fnum, cfg in FIGURE_MAP.items():
+        if fnum not in inline_fig_nums:
+            anchor_to_figs.setdefault(cfg["anchor_heading"], []).append(fnum)
 
     kw_tex = md_inline_to_tex(meta.get("keywords", ""), link_xrefs=False)
     sig_tex = "\n\n".join(md_inline_to_tex(p, link_xrefs=False) for p in sig_paras)
@@ -640,8 +751,8 @@ def build_latex(parsed: dict) -> str:
 \\defaultfontfeatures{{Ligatures=TeX}}
 \\setmainfont{{TeX Gyre Pagella}}
 \\setmathfont{{TeX Gyre Pagella Math}}
-\\setsansfont[Scale=MatchLowercase]{{Inter}}
-\\setmonofont[Scale=0.84]{{DejaVu Sans Mono}}
+\\IfFontExistsTF{{Inter}}{{\\setsansfont[Scale=MatchLowercase]{{Inter}}}}{{\\setsansfont[Scale=MatchLowercase]{{TeX Gyre Heros}}}}
+\\IfFontExistsTF{{DejaVu Sans Mono}}{{\\setmonofont[Scale=0.84]{{DejaVu Sans Mono}}}}{{\\setmonofont[Scale=0.84]{{Consolas}}}}
 
 \\usepackage[protrusion=true]{{microtype}}
 \\usepackage{{setspace}}
@@ -789,14 +900,16 @@ def build_latex(parsed: dict) -> str:
 """
 
     parts = [preamble]
-    pending_fig = None
+    pending_figs = []
     pending_level = None
 
     def flush_pending_fig():
-        nonlocal pending_fig, pending_level
-        if pending_fig is not None and pending_fig in figures:
-            parts.append(render_figure_tex(pending_fig, figures[pending_fig]))
-            pending_fig = None
+        nonlocal pending_figs, pending_level
+        if pending_figs:
+            for fn in pending_figs:
+                if fn in figures:
+                    parts.append(render_figure_tex(fn, figures[fn]))
+            pending_figs = []
             pending_level = None
 
     for b in body_blocks:
@@ -804,13 +917,13 @@ def build_latex(parsed: dict) -> str:
 
         if btype == "heading":
             lvl = b["level"]
-            # Flush pending inline figure before leaving its section
-            if pending_fig is not None and lvl <= pending_level:
+            # Flush pending inline figure(s) before leaving their section
+            if pending_figs and lvl <= pending_level:
                 flush_pending_fig()
             htex = md_inline_to_tex(b["text"], link_xrefs=False)
             # Strip math/formatting for clean PDF bookmark string
             bookmark = re.sub(r"\$[^$]+\$", "", b["text"])
-            bookmark = escape_tex_text(bookmark.replace("*", "").strip())
+            bookmark = escape_tex_text(bookmark.replace("*", "").replace("`", "").strip())
             if lvl == 2:
                 if b["text"].startswith(("5. Declarations", "Appendix A.")):
                     parts.append(r"\FloatBarrier")
@@ -825,12 +938,17 @@ def build_latex(parsed: dict) -> str:
                 parts.append(f"\\subsubsection*{{{htex}}}")
                 parts.append(f"\\addcontentsline{{toc}}{{subsubsection}}{{{bookmark}}}")
 
-            # Check if this heading anchors an inline figure
-            for prefix, fnum in anchor_to_fig.items():
+            # Check if this heading anchors one or more section-end inline figures
+            for prefix, fnums in anchor_to_figs.items():
                 if b["raw_prefix"].startswith(prefix):
-                    pending_fig = fnum
+                    pending_figs.extend(fnums)
                     pending_level = lvl
                     break
+
+        elif btype == "inline_figure":
+            fn = b["num"]
+            if fn in figures:
+                parts.append(render_figure_tex(fn, figures[fn]))
 
         elif btype == "figure_index_placeholder":
             flush_pending_fig()
@@ -839,7 +957,7 @@ def build_latex(parsed: dict) -> str:
             parts.append(r"\addcontentsline{toc}{section}{6. Index of Inline Figures}")
             parts.append(
                 r"{\sffamily\fontsize{8.5pt}{11.2pt}\selectfont\color{inkMuted}"
-                r"All ten publication figures and their complete legends are embedded inline within the relevant narrative sections of this typeset edition. Click any entry below to jump directly to the figure plate.}\par\vspace{4pt}"
+                f"All {len(figures)} publication figures and their complete legends are embedded inline within the relevant narrative sections of this typeset edition. Click any entry below to jump directly to the figure plate.}}\\par\\vspace{{4pt}}"
             )
             parts.append(r"{\sffamily\fontsize{8.2pt}{10.8pt}\selectfont\begin{itemize}[leftmargin=1.4em,itemsep=2.5pt,topsep=2pt]")
             for fn in sorted(figures.keys()):
@@ -900,6 +1018,7 @@ def build_latex(parsed: dict) -> str:
 
 def build_web_json(parsed: dict) -> dict:
     """Produce a lightweight JSON structure for the browser Inline Figures tab."""
+    inline_fig_nums = {b["num"] for b in parsed["blocks"] if b["type"] == "inline_figure"}
     figs = {}
     for fnum, cfg in FIGURE_MAP.items():
         if fnum in parsed["figures"]:
@@ -907,6 +1026,7 @@ def build_web_json(parsed: dict) -> dict:
                 "num": fnum,
                 "image": cfg["file"],
                 "anchor_heading": cfg["anchor_heading"],
+                "inline": fnum in inline_fig_nums,
                 "title": parsed["figures"][fnum]["title"],
                 "legend": parsed["figures"][fnum]["legend"],
             }
@@ -947,10 +1067,15 @@ def compile_pdf():
     print(f"Overfull hbox warnings: {len(overfull)}")
     for w in overfull[:15]:
         print(" ", w)
-    info = subprocess.check_output(["pdfinfo", OUT_PDF.as_posix()], text=True)
-    for ln in info.splitlines():
-        if ln.startswith(("Pages:", "File size:", "Page size:")):
-            print(" ", ln)
+    if shutil.which("pdfinfo"):
+        info = subprocess.check_output(["pdfinfo", OUT_PDF.as_posix()], text=True)
+        for ln in info.splitlines():
+            if ln.startswith(("Pages:", "File size:", "Page size:")):
+                print(" ", ln)
+    else:
+        m_pg = re.findall(r"Output written on .*?\((\d+)\s+pages", log_text)
+        if m_pg:
+            print(f"  Pages: {m_pg[-1]}")
 
 
 def main():
@@ -960,8 +1085,10 @@ def main():
         f"Parsed TRPM8 markdown: {len(parsed['blocks'])} blocks, "
         f"{len(parsed['figures'])} figures, {len(parsed['references'])} references"
     )
-    assert len(parsed["figures"]) == 10, f"Expected 10 figures, got {len(parsed['figures'])}"
-    assert len(parsed["references"]) == 258, f"Expected 258 references, got {len(parsed['references'])}"
+    assert len(parsed["figures"]) == len(FIGURE_MAP), (
+        f"Expected {len(FIGURE_MAP)} figures, got {len(parsed['figures'])}"
+    )
+    assert len(parsed["references"]) >= 258, f"Expected >=258 references, got {len(parsed['references'])}"
 
     tex = build_latex(parsed)
     OUT_TEX.write_text(tex, encoding="utf-8")
