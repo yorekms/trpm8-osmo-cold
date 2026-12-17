@@ -1,0 +1,4 @@
+ID,PubChem_CID,SMILES
+Icilin_AG35,161930,C1C=C(NC(=O)N1C2=CC=CC=C2O)C3=CC(=CC=C3)[N+](=O)[O-]
+Menthol_L,16666,C[C@@H]1CC[C@H]([C@@H](C1)O)C(C)C
+Acoltremon_WS12,11266244,C[C@@H]1CC[C@H]([C@@H](C1)C(=O)NC2=CC=C(C=C2)OC)C(C)C

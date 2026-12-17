@@ -1,0 +1,52 @@
+{
+  "9VJR_icilin_open_Ca": {
+    "pdb": "Z:\\Matt\\TRPM8_Osmo_Cold\\07_Icilin_Menthol_Vina_Docking\\9VJR_ChainA_Ca_KX7.pdb",
+    "n_res": 389,
+    "center_xyz": [
+      180.249,
+      183.884,
+      118.428
+    ],
+    "center_source": "KX7"
+  },
+  "9VJR_icilin_open_apo": {
+    "pdb": "Z:\\Matt\\TRPM8_Osmo_Cold\\07_Icilin_Menthol_Vina_Docking\\9VJR_ChainA_noCa_KX7.pdb",
+    "n_res": 388,
+    "center_xyz": [
+      180.569,
+      183.21,
+      121.001
+    ],
+    "center_source": "VSLD_6res_centroid"
+  },
+  "9PB5_human_menthol": {
+    "pdb": "Z:\\Matt\\TRPM8_Osmo_Cold\\07_Icilin_Menthol_Vina_Docking\\9PB5_ChainA_XUQ.pdb",
+    "n_res": 360,
+    "center_xyz": [
+      171.517,
+      139.911,
+      98.131
+    ],
+    "center_source": "XUQ"
+  },
+  "9ZF0_human_cold_apo": {
+    "pdb": "Z:\\Matt\\TRPM8_Osmo_Cold\\07_Icilin_Menthol_Vina_Docking\\9ZF0_ChainA_apo.pdb",
+    "n_res": 363,
+    "center_xyz": [
+      164.788,
+      140.762,
+      106.697
+    ],
+    "center_source": "VSLD_6res_centroid"
+  },
+  "8BDC_human_closed": {
+    "pdb": "Z:\\Matt\\TRPM8_Osmo_Cold\\07_Icilin_Menthol_Vina_Docking\\8BDC_ChainA_closed.pdb",
+    "n_res": 360,
+    "center_xyz": [
+      178.742,
+      142.954,
+      144.768
+    ],
+    "center_source": "VSLD_6res_centroid"
+  }
+}

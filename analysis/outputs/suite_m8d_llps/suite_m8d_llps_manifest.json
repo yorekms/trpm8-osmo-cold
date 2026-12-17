@@ -1,0 +1,114 @@
+{
+  "campaign_id": "Suite_M8D_TRPM8_Cav13_Cav12_Nav18_Submembrane_LLPS",
+  "version": "1.1.0",
+  "physiological_ph_anchor": "Normal C-fiber resting pH 7.30 -> physiological TMBIM5 burst-peak dip pH 6.88 (pH 6.50 relegated strictly to ischemic/pore-mouth nanodomain sensitivity control)",
+  "rig3_gpu_execution_policy": "STAGED_ONLY_0_PERCENT_GPU_ON_RIG3 (Execute in dedicated GPU workflow conversation)",
+  "total_planned_gpu_jobs": 26,
+  "estimated_rtx4070_wall_hours": 4.1,
+  "engines": {
+    "coarse_grained_coexistence": "OpenMM 8.4 CUDA + CALVADOS-2 (Tesei & Lindorff-Larsen 2023; Ashbaugh-Hatch eps=0.8368 kJ/mol, rc=2.0 nm + shifted Yukawa rc=4.0 nm)",
+    "explicit_water_epitope_md": "OpenMM 8.4 CUDA + Amber14 ff14SB + TIP3P-FB + 150 mM KCl (4.0 fs HMR, PME, MonteCarloBarostat 1 bar)"
+  },
+  "constructs": {
+    "TRPM8_Ntail_1_41_v4_Star": {
+      "uniprot": "Q7Z2W7",
+      "range": "1-41",
+      "length_aa": 41,
+      "oligomeric_valency": 4,
+      "star_hub_restraint": "4 chains harmonically tethered at Leu41 C-alpha on 7.0 nm square MHR1 ring at z = 14.5 nm (4.0 nm below z_PM = 10.5 nm)",
+      "primary_stickers": ["3-FRAAR-7", "10-MRNRR-14", "Tyr25", "Tyr36"],
+      "pka_pkc_phospho_sites_minus2e": [9, 17, 20, 21, 26, 27, 29, 31, 32],
+      "sticker_kill_control": "R4Q/R7Q/R11Q/R13Q/R14Q (5R->5Q) + F3A/Y25A/Y36A"
+    },
+    "Cav1.3_CIDR_1637_2035": {
+      "uniprot": "Q01668",
+      "range": "1637-2035",
+      "length_aa": 399,
+      "pm_tether": "N-terminal bead 1637 tethered at z_PM = 10.5 nm (kz = 250 kJ/mol/nm^2)",
+      "histidine_proton_sensor": "1684-1804 (121 aa, 11.57% His, pKa = 6.50)",
+      "acidic_aromatic_acceptors": ["1673-EEEDD-1677", "1851-CYEDD-1855", "1891-LEDDD-1895"]
+    },
+    "Cav1.2_FullCIDR_1654_2221": {
+      "uniprot": "Q13936",
+      "range": "1654-2221",
+      "length_aa": 568,
+      "pm_tether": "N-terminal bead 1654 tethered at z_PM = 10.5 nm",
+      "pka_sites_minus2e": [1718, 1981],
+      "note": "Matches EXP_10A/10B validated construct (Ser1700 / Ser1928 canonical PKA sites)"
+    },
+    "Nav1.8_Loop_I_II_410_643": {
+      "uniprot": "Q9Y5Y9",
+      "range": "410-643",
+      "length_aa": 234,
+      "pm_tether": "Doubly tethered loop: beads 410 (DI-S6) and 643 (DII-S1) tethered at z_PM = 10.5 nm with 2.4 nm lateral separation",
+      "uniprot_curated_pSer_minus2e": "All 6 curated UniProt phosphosites (Q: -5 -> -17)",
+      "key_motifs": ["458-RRHRI-462", "500-580 (7.41% His)", "599-EYLDE-603", "622-EELEE-626"]
+    },
+    "AKAP5_PIP2_Bridge_1_250": {
+      "uniprot": "P24588",
+      "range": "1-250",
+      "length_aa": 250,
+      "pm_tether": "Polybasic N-terminus (bead 1) tethered at inner-leaflet z_PM = 10.5 nm"
+    }
+  },
+  "sub_suites": [
+    {
+      "sub_suite_id": "M8D_1_2D_PM_Quadruple_Coacervate",
+      "n_jobs": 14,
+      "box_nm": [25.0, 25.0, 45.0],
+      "steps": 5000000,
+      "sim_time_ns": 50.0,
+      "jobs": [
+        {"job_id": "M8D_01_Quad_18C_Isotonic_pH730_slab_s1", "temp_K": 291.15, "pH": 7.30, "ionic_M": 0.15, "crowding_boost": false, "phospho": false, "mutant": "WT", "init": "slab", "seed": 8401},
+        {"job_id": "M8D_02_Quad_18C_Isotonic_pH730_slab_s2", "temp_K": 291.15, "pH": 7.30, "ionic_M": 0.15, "crowding_boost": false, "phospho": false, "mutant": "WT", "init": "slab", "seed": 8402},
+        {"job_id": "M8D_03_Quad_18C_Isotonic_pH730_disp_s3", "temp_K": 291.15, "pH": 7.30, "ionic_M": 0.15, "crowding_boost": false, "phospho": false, "mutant": "WT", "init": "dispersed", "seed": 8403},
+        {"job_id": "M8D_04_Quad_18C_Hyperosm_PhysiolRest_pH730_slab_s1", "temp_K": 291.15, "pH": 7.30, "ionic_M": 0.18, "crowding_boost": true, "phospho": false, "mutant": "WT", "init": "slab", "seed": 8404},
+        {"job_id": "M8D_05_Quad_18C_Hyperosm_PhysiolBurst_pH688_slab_s1", "temp_K": 291.15, "pH": 6.88, "ionic_M": 0.18, "crowding_boost": true, "phospho": false, "mutant": "WT", "init": "slab", "seed": 8405},
+        {"job_id": "M8D_06_Quad_18C_Hyperosm_PhysiolBurst_pH688_disp_s2", "temp_K": 291.15, "pH": 6.88, "ionic_M": 0.18, "crowding_boost": true, "phospho": false, "mutant": "WT", "init": "dispersed", "seed": 8406},
+        {"job_id": "M8D_06b_Quad_18C_Hyperosm_PhysiolBurst_pH688_slab_s3", "temp_K": 291.15, "pH": 6.88, "ionic_M": 0.18, "crowding_boost": true, "phospho": false, "mutant": "WT", "init": "slab", "seed": 8425},
+        {"job_id": "M8D_06c_Sensitivity_IschemicExtreme_pH650_slab_s1", "temp_K": 291.15, "pH": 6.50, "ionic_M": 0.18, "crowding_boost": true, "phospho": false, "mutant": "WT", "init": "slab", "seed": 8426, "note": "Ischemic/pore-mouth nanodomain sensitivity extreme"},
+        {"job_id": "M8D_07_Quad_37C_HyperPhospho_Reset_pH730_slab_s1", "temp_K": 310.15, "pH": 7.30, "ionic_M": 0.15, "crowding_boost": false, "phospho": true, "mutant": "WT", "init": "slab", "seed": 8407},
+        {"job_id": "M8D_08_Quad_37C_HyperPhospho_Reset_pH730_slab_s2", "temp_K": 310.15, "pH": 7.30, "ionic_M": 0.15, "crowding_boost": false, "phospho": true, "mutant": "WT", "init": "slab", "seed": 8408},
+        {"job_id": "M8D_09_Quad_37C_HyperPhospho_Reset_pH730_disp_s3", "temp_K": 310.15, "pH": 7.30, "ionic_M": 0.15, "crowding_boost": false, "phospho": true, "mutant": "WT", "init": "dispersed", "seed": 8409},
+        {"job_id": "M8D_10_Quad_18C_Hyperosm_pH688_TRPM8_5R5Q_3AroA_slab_s1", "temp_K": 291.15, "pH": 6.88, "ionic_M": 0.18, "crowding_boost": true, "phospho": false, "mutant": "TRPM8_5R5Q_F3A_Y25A_Y36A", "init": "slab", "seed": 8410},
+        {"job_id": "M8D_11_Quad_18C_Hyperosm_pH688_TRPM8_5R5Q_3AroA_slab_s2", "temp_K": 291.15, "pH": 6.88, "ionic_M": 0.18, "crowding_boost": true, "phospho": false, "mutant": "TRPM8_5R5Q_F3A_Y25A_Y36A", "init": "slab", "seed": 8411},
+        {"job_id": "M8D_12_Quad_18C_Hyperosm_pH688_TRPM8_5R5Q_3AroA_disp_s3", "temp_K": 291.15, "pH": 6.88, "ionic_M": 0.18, "crowding_boost": true, "phospho": false, "mutant": "TRPM8_5R5Q_F3A_Y25A_Y36A", "init": "dispersed", "seed": 8412}
+      ]
+    },
+    {
+      "sub_suite_id": "M8D_2_Bidirectional_Cav_Nav18_Scaffold_Miscibility",
+      "n_jobs": 6,
+      "box_nm": [16.0, 16.0, 80.0],
+      "steps": 5000000,
+      "sim_time_ns": 50.0,
+      "jobs": [
+        {"job_id": "M8D_13_Cav13_Nav18_pH688_18C_slab", "pair": "Cav1.3+Nav1.8", "temp_K": 291.15, "pH": 6.88, "init": "slab", "seed": 8413},
+        {"job_id": "M8D_14_Cav13_Nav18_pH688_18C_dispersed", "pair": "Cav1.3+Nav1.8", "temp_K": 291.15, "pH": 6.88, "init": "dispersed", "seed": 8414},
+        {"job_id": "M8D_15_Cav13_Nav18_pH730_18C_RestPhysiolCtrl_slab", "pair": "Cav1.3+Nav1.8", "temp_K": 291.15, "pH": 7.30, "init": "slab", "seed": 8415},
+        {"job_id": "M8D_16_Cav12_Nav18_pH688_18C_slab", "pair": "Cav1.2+Nav1.8", "temp_K": 291.15, "pH": 6.88, "init": "slab", "seed": 8416},
+        {"job_id": "M8D_17_Cav12_Nav18_pH688_18C_dispersed", "pair": "Cav1.2+Nav1.8", "temp_K": 291.15, "pH": 6.88, "init": "dispersed", "seed": 8417},
+        {"job_id": "M8D_18_Cav12_Nav18_PKA_Phospho_37C_pH730_slab", "pair": "Cav1.2_pS1928+Nav1.8_6pS", "temp_K": 310.15, "pH": 7.30, "init": "slab", "seed": 8418}
+      ]
+    },
+    {
+      "sub_suite_id": "M8D_3_ExplicitWater_AllAtom_Epitope_Hotspot_MD",
+      "n_jobs": 6,
+      "forcefield": "Amber14 ff14SB + TIP3P-FB + 150 mM KCl (4.0 fs HMR)",
+      "sim_time_ns": 20.0,
+      "jobs": [
+        {"job_id": "M8D_19_AllAtom_TRPM8_1_22_x_Cav13_1668_1695_WT_18C_pH688", "epitopes": "TRPM8(1-22: MSFRAARLSMRNRRNDTLDSTR) + Cav1.3(1668-1695: EEEDD + His sensor)", "temp_C": 18.0, "pH": 6.88, "state": "WT_PhysiolBurst_pH688"},
+        {"job_id": "M8D_20_AllAtom_TRPM8_1_22_x_Cav13_1668_1695_4pST_37C_pH730", "epitopes": "TRPM8(1-22, pS9/pT17/pS20/pT21) + Cav1.3(1668-1695)", "temp_C": 37.0, "pH": 7.30, "state": "PKA_PKC_Phospho"},
+        {"job_id": "M8D_21_AllAtom_TRPM8_1_22_x_Nav18_595_630_WT_18C_pH688", "epitopes": "TRPM8(1-22: MRNRR) + Nav1.8(595-630: EYLDE + EELEE)", "temp_C": 18.0, "pH": 6.88, "state": "WT_PhysiolBurst_pH688"},
+        {"job_id": "M8D_22_AllAtom_TRPM8_1_22_x_Nav18_595_630_Phospho_37C_pH730", "epitopes": "TRPM8(1-22, 4pST) + Nav1.8(595-630, pSer)", "temp_C": 37.0, "pH": 7.30, "state": "PKA_PKC_Phospho"},
+        {"job_id": "M8D_23_AllAtom_TRPM8_22_41_x_Nav18_452_475_WT_18C_pH688", "epitopes": "TRPM8(22-41: YSESDL) + Nav1.8(452-475: RRHRI His460)", "temp_C": 18.0, "pH": 6.88, "state": "WT_PhysiolBurst_pH688"},
+        {"job_id": "M8D_24_AllAtom_TRPM8_1_22_5R5Q_x_Cav13_1668_1695_KillCtrl", "epitopes": "TRPM8(1-22, R4Q/R7Q/R11Q/R13Q/R14Q) + Cav1.3(1668-1695)", "temp_C": 18.0, "pH": 6.88, "state": "5R5Q_Sticker_KillSwitch"}
+      ]
+    }
+  ],
+  "popperian_falsification_criteria": {
+    "H1_Scaffold_Miscibility": "Refuted if Cav1.3/Cav1.2 and Nav1.8 demix into segregated droplets (cross-correlation r < 0 or client Kp < 0.8) or exhibit >10% slab-vs-dispersed hysteresis at 50 ns across normal C-fiber pH 7.30 and burst-peak pH 6.88.",
+    "H2_Osmo_Proton_Client_Recruitment": "Refuted if tetrameric TRPM8(1-41) fails to enrich (Kp(v=4) <= 1.5x) inside the 18 C hyperosmotic Cav1.3/Nav1.8 coacervate at BOTH normal resting pH 7.30 (M8D_04) and physiological burst-peak pH 6.88 (M8D_05..06b).",
+    "H3_PKA_PKC_Phospho_Ejection": "Refuted if 9x pSer/pThr phosphorylation of TRPM8(1-41) + Nav1.8/Cav1.3 at pH 7.30 fails to reduce TRPM8 client Kp by >= 2.0-fold (Welch p > 0.05 in M8D_07..09 vs M8D_04..06b).",
+    "H4_MRNRR_Sticker_Causality": "Refuted if surgical 5R->5Q + 3Aro->3A mutation on TRPM8(1-41) (M8D_10..12 & M8D_24) leaves TRPM8 Kp(v=4) unchanged within 20% of WT."
+  }
+}

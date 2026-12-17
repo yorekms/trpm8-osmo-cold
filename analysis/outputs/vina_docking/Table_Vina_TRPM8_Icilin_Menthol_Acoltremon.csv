@@ -1,0 +1,19 @@
+Receptor_Key,Receptor_State,Ligand,Vina_dG_kcal_mol,Strain_kcal_mol,CryoEM_HeavyAtom_RMSD_A,d_His845_A,d_Asp802_A,d_Arg842_A,d_Tyr745_A,d_Tyr1005_A,d_Ca2_A
+9VJR_Ca_pH73,"9VJR Icilin+Ca2+ Open (pH 7.3, neutral His845)",Icilin_AG35,-9.78,0.19,1.46,3.6,2.21,3.89,3.11,3.55,4.48
+9VJR_Ca_pH73,"9VJR Icilin+Ca2+ Open (pH 7.3, neutral His845)",Menthol_L,-6.76,0.0,,3.53,4.65,2.98,2.86,3.76,5.1
+9VJR_Ca_pH73,"9VJR Icilin+Ca2+ Open (pH 7.3, neutral His845)",Acoltremon_WS12,-8.71,0.41,,3.87,2.27,2.28,2.85,3.71,3.44
+9VJR_noCa_pH73,9VJR Icilin Open NO Ca2+ (pH 7.3),Icilin_AG35,-9.71,0.19,1.45,3.6,2.18,3.93,3.11,3.56,
+9VJR_noCa_pH73,9VJR Icilin Open NO Ca2+ (pH 7.3),Menthol_L,-6.74,0.0,,3.55,4.67,3.02,2.86,3.78,
+9VJR_noCa_pH73,9VJR Icilin Open NO Ca2+ (pH 7.3),Acoltremon_WS12,-8.65,0.42,,3.85,2.28,2.28,2.83,3.71,
+9VJR_Ca_HIP845,9VJR Icilin+Ca2+ Acidic (HIP845+),Icilin_AG35,-9.78,0.19,1.46,3.64,2.17,3.93,3.11,3.52,4.53
+9VJR_Ca_HIP845,9VJR Icilin+Ca2+ Acidic (HIP845+),Menthol_L,-6.78,0.0,,3.5,4.73,3.01,2.8,3.78,5.21
+9VJR_Ca_HIP845,9VJR Icilin+Ca2+ Acidic (HIP845+),Acoltremon_WS12,-8.69,0.44,,3.84,2.3,2.29,2.86,3.7,3.4
+9PB5_pH73,9PB5 Human 4 C Menthol-Bound (pH 7.3),Icilin_AG35,-9.02,0.79,,3.47,6.02,3.64,2.88,3.6,
+9PB5_pH73,9PB5 Human 4 C Menthol-Bound (pH 7.3),Menthol_L,-6.41,0.0,2.48,5.8,6.8,3.49,3.42,2.92,
+9PB5_pH73,9PB5 Human 4 C Menthol-Bound (pH 7.3),Acoltremon_WS12,-8.48,0.31,,3.7,5.41,3.2,3.38,2.52,
+9ZF0_pH73,9ZF0 Human 4 C Cold-Activated Apo (pH 7.3),Icilin_AG35,-8.62,0.6,,2.53,3.21,2.45,3.82,3.3,
+9ZF0_pH73,9ZF0 Human 4 C Cold-Activated Apo (pH 7.3),Menthol_L,-5.49,0.0,,4.33,6.69,3.87,3.7,3.15,
+9ZF0_pH73,9ZF0 Human 4 C Cold-Activated Apo (pH 7.3),Acoltremon_WS12,-7.18,1.28,,2.21,2.67,2.94,4.42,3.3,
+8BDC_pH73,8BDC Human 2.65 A Closed Control (pH 7.3),Icilin_AG35,-9.24,0.0,,5.45,7.02,4.48,3.65,3.81,
+8BDC_pH73,8BDC Human 2.65 A Closed Control (pH 7.3),Menthol_L,-5.98,0.0,,8.24,6.49,4.0,3.58,3.91,
+8BDC_pH73,8BDC Human 2.65 A Closed Control (pH 7.3),Acoltremon_WS12,-8.42,1.97,,6.45,6.78,3.39,3.64,3.5,

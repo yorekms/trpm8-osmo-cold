@@ -1,0 +1,11 @@
+Condition,pH,q_His,Cav13_csat_uM,Cav12_csat_uM,Nav18_csat_uM,Kp4_Cav13,Kp4_Cav12,Kp4_Nav18,U5_MRNRR_EEEDD_kJmol,U5_YSESD_RRHRI_kJmol,U5_EEEDD_RRHRI_kJmol
+Osmo-Cold 18C (Alkaline/Arterial Rest),7.4,0.112,0.0,1.83,190.26,7.01,5.19,4.49,-4.257,-3.362,-4.393
+Osmo-Cold 18C (Normal Resting C-Fiber (Table 1 Baseline)),7.3,0.137,0.0,1.83,190.26,7.05,5.17,4.5,-4.257,-3.372,-4.419
+Osmo-Cold 18C (Standard Cytosolic Reference),7.25,0.151,0.0,1.7,190.26,6.89,5.18,4.51,-4.257,-3.378,-4.434
+Osmo-Cold 18C (TRPM8 Half-Inhibition pH1/2),7.13,0.19,0.0,1.7,190.26,6.94,5.21,4.52,-4.257,-3.394,-4.474
+Osmo-Cold 18C (Physiological Burst-Peak C-Fiber Dip),6.88,0.294,0.0,1.59,176.89,7.09,5.29,4.59,-4.257,-3.437,-4.581
+Osmo-Cold 18C (Nanodomain TMBIM5 Pore / Ischemic Extreme),6.5,0.5,0.0,1.47,164.45,7.18,5.38,4.69,-4.257,-3.524,-4.796
+Resting Cornea/Skin 33C Isotonic,7.4,0.112,0.0,0.43,85.33,4.42,4.78,3.66,-4.713,-3.552,-4.867
+Resting Cornea/Skin 33C Isotonic,7.3,0.137,0.0,0.32,79.33,4.41,4.98,3.95,-4.713,-3.564,-4.897
+Resting Cornea/Skin 33C Isotonic,7.13,0.19,0.0,0.18,59.26,4.38,5.16,4.49,-4.713,-3.589,-4.96
+Resting Cornea/Skin 33C Isotonic,6.88,0.294,0.0,0.07,35.58,5.58,5.46,5.04,-4.713,-3.639,-5.084

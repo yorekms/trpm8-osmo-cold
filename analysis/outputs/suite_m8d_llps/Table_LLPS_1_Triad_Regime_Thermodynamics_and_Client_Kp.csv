@@ -1,0 +1,7 @@
+Regime,Cav13_chi_margin,Cav13_csat_uM,Cav12_chi_margin,Cav12_csat_uM,Nav18_chi_margin,Nav18_csat_uM,Immiscibility_Cav12_Nav18,Nav18_in_Cav12_Kp,TRPM8_v1_in_Cav13_Kp,TRPM8_v4_Tetramer_in_Cav13_Kp,TRPM8_v4_Tetramer_in_Cav12_Kp,TRPM8_v4_Tetramer_in_Nav18_Kp
+"1. Warm Homeostasis Rest (33 C, 300 mOsm, pH 7.30)",0.2446,0.0,0.1818,0.32,0.1008,79.33,0.0154,1.57,1.58,4.42,4.99,3.96
+"2. Isotonic Cooling Alone (18 C, 300 mOsm, pH 7.30)",0.0995,8.09,-0.0045,831.85,-0.0966,185.33,0.0155,1.01,1.36,2.69,1.77,1.43
+"3. Evaporative Osmo-Cold at Normal Rest pH (18 C, Hyperosm, pH 7.30)",0.2704,0.0,0.1534,1.7,0.0737,190.26,0.011,1.5,1.81,6.89,5.18,4.5
+"4. Osmo-Cold + TMBIM5 Burst-Peak Dip (18 C, Hyperosm, pH 6.88, 0.51 uM Ca2+)",0.2731,0.0,0.1554,1.59,0.0756,176.89,0.0111,1.52,1.83,7.09,5.29,4.59
+"5. PKA/PKC Hyper-Phosphorylated Adaptation Reset (37 C, pH 7.30)",0.2211,0.01,0.1569,1.47,0.0969,91.78,0.0101,1.65,1.17,1.69,1.55,1.73
+"4b. Sensitivity: Pore-Mouth / Ischemic Extreme (18 C, Hyperosm, pH 6.50, 50 uM Ca2+)",0.2815,0.0,0.1623,1.1,0.0838,142.14,0.0111,1.56,1.85,7.39,5.54,4.9
