@@ -1,24 +1,24 @@
-# Electro-Metabolic Oscillator Model of Peripheral TRPM8 Osmosensation & Cold Coding (v2.10)
+# Electro-Metabolic Oscillator Model of Peripheral TRPM8 Osmosensation & Cold Coding (v2.11)
 
-Open-source computational biophysics, peripheral C-fiber microenvironment modeling, OpenMM/PROPKA cryo-EM electrostatics, **479.5 ns of `n = 3` hardened explicit-water all-atom GPU MD (`Suites M8A–M8C`, `48/48` trajectories)**, **`1.46 Å` AutoDock Vina VSLD validation**, **1,120.0 ns of completed `Suite M8D` (`26/26` GPU jobs)** testing submembrane $\text{Ca}_\text{v}1.3/\text{Ca}_\text{v}1.2$–$\text{Na}_\text{v}1.8$–$\text{AKAP5}$–$\text{TRPM8}$ liquid-liquid phase separation and explicit-water epitope causality, human-genetics modeling, and barometric/condensation psychrometric mobile-application suite accompanying:
+Open-source computational biophysics, **opponent-polarity TRPV4–TRPM8 push–pull osmosensation**, peripheral C-fiber microenvironment modeling, OpenMM/PROPKA cryo-EM electrostatics, **479.5 ns of `n = 3` hardened explicit-water all-atom GPU MD (`Suites M8A–M8C`, `48/48` trajectories)**, **`1.46 Å` AutoDock Vina VSLD validation**, **1,120.0 ns of completed `Suite M8D` (`26/26` GPU jobs)** testing submembrane $\text{Ca}_\text{v}1.3/\text{Ca}_\text{v}1.2$–$\text{Na}_\text{v}1.8$–$\text{AKAP5}$–$\text{TRPM8}$ liquid-liquid phase separation and explicit-water epitope causality, human-genetics modeling, and barometric/condensation psychrometric mobile-application suite accompanying:
 
-> **Yorek MS (2026).** *An Electro-Metabolic Relaxation Oscillator Model of Peripheral TRPM8 Osmosensation and Cold Coding: Human Genetic, Mitochondrial, and Neurovascular Predictions* (Open Chapter-Scale Preprint **v2.10** • 15 Inline Figures + 2 Companion Audit/3D Plates • 15 Tables • 74 Unbiased GPU MD Jobs [1,599.5 ns] • Appendix A • 271 Peer-Reviewed Citations).
+> **Yorek MS (2026).** *An Electro-Metabolic Relaxation Oscillator Model of Peripheral TRPM8 Osmosensation and Cold Coding: Human Genetic, Mitochondrial, and Neurovascular Predictions* (Open Chapter-Scale Preprint **v2.11** • 15 Inline Figures + 2 Companion Audit/3D Plates • Tables 1–15 + Table 5B • 74 Unbiased GPU MD Jobs [1,599.5 ns] • Appendix A • **296 Peer-Reviewed Citations**).
 
 - **Live Interactive Portal, 20-Preset ODE Cockpit, Inline Figures Reader & Live $T_{\text{eff,M8}}$ Calculator:** https://yorekms.github.io/trpm8-osmo-cold/
-- **Typeset Edition v2.10 PDF (77 pp, Inline Figures 1–15, Native XeLaTeX Equations & Landscape Tables 1–15):** https://yorekms.github.io/trpm8-osmo-cold/assets/TRPM8_Electro_Metabolic_Oscillator_Typeset_Yorek.pdf
+- **Typeset Edition v2.11 PDF (84 pp, Inline Figures 1–15, Native XeLaTeX Equations & Landscape Tables 1–15 + 5B):** https://yorekms.github.io/trpm8-osmo-cold/assets/TRPM8_Electro_Metabolic_Oscillator_Typeset_Yorek.pdf
 - **Interactive 3D Space-Filling PDB Studio (4 WebGL Scenes, 98,635–164,198 Heavy Atoms):** https://yorekms.github.io/trpm8-osmo-cold/viewer/index.html
 - **Companion Dew-Point Local VPD, $T_{\text{eff,M8}}$ & N-of-1 Psychophysics Web App:** https://yorekms.github.io/trpm8-osmo-cold/app/index.html
 - **10-Slide Executive Deck (`480 ns n = 3` Hardening Summary, `.pptx`):** https://yorekms.github.io/trpm8-osmo-cold/assets/TRPM8_TMBIM5_ExplicitWater_480ns_n3_Executive_Deck.pptx
 
 ---
 
-## Key Scientific & Empirical Pillars (v2.10)
+## Key Scientific & Empirical Pillars (v2.11)
 
 Built around a **100% independent, reproducible Human-Behavior-First → Molecular-Specialization** research program uniting:
 
 - **Classical & corneal cold-fiber electrophysiology (1935–2019):** Endogenous $\text{Ca}^{2+}$-controlled oscillating inward currents, $\text{CO}_2$/acidosis inhibition, metabolic sensitivity, biphasic menthol paradox, and James A. Brock's guinea-pig and mouse corneal nerve-terminal impulse (NTI) corpus proving chronic terminal depolarization ($\ge -40\text{ mV}$) and mitochondria-packed TRPM8+ complex bulbar endings.
-- **Cutaneous water-activity leverage & electro-metabolic dynamics (2002–2026):** Thermodynamic proof that 99.8% stratum corneum + SG2 tight-junction shielding still transmits $+56\text{ to }+89\text{ mOsm/kg}$ to intraepidermal TRPM8+ endings ($dc_{\text{osm}}/da_w \approx -55.8\text{ Osm/kg}$), coupled to $\text{Na}_\text{v}1.8$, low-voltage $\text{Ca}_\text{v}1.3/\text{Ca}_\text{v}1.2$, cooperative $>300\text{ nM}$ `MICU1/MCU`, and physical `TMBIM5–MICU1` + $\text{H}^+$-coupled `NCLX/TMEM65` $\text{Ca}^{2+}/\text{H}^+$ exchange (**Figures 1–5**, **Tables 1–4**).
-- **Full 6-paradigm dialectical rebuttals, 6-ODE rival benchmarks & empirical OpenMM/PROPKA $\text{p}K_a$ electrostatics:** Complete dialectical steelmanning and quantitative rebuttals of the six rival paradigms (**Table 5**, **Figure 7**), plus empirical `PDBFixer` + **OpenMM 8.1** Amber14/OBC2 + **PROPKA 3.5** $\text{p}K_a$ and tetrameric Wyman proton-linkage analysis across **11 experimental cryo-EM TRPM8 conformations** (`8BDC`, `9P8Y`, `9ZCU`, `9ZF0`, `9PB5`, `9ZCV`, `9VJN`, `8E4L`, `9VJR`, `9VJQ`, `9VNA`) and **human TMBIM5** (`AF-Q9H3K2`) (**Figure 8**, **Tables 6–7**)—showing `His667` upshifts to $\text{p}K_a = 7.05$ in desensitized TRPM8 (matching $\text{pH}_{1/2} = 7.13$), menthol depresses `His845` $\text{p}K_a$ to `3.22–4.23`, and `TMBIM5 Asp294–Asp325` splits into a $\text{p}K_a = 4.84 / 9.60$ carboxyl proton cannon.
+- **Cutaneous water-activity leverage, opponent-polarity TRPV4–TRPM8 push–pull osmosensation & electro-metabolic dynamics (2000–2026):** Thermodynamic proof that 99.8% stratum corneum + SG2 tight-junction shielding still transmits $+56\text{ to }+89\text{ mOsm/kg}$ to intraepidermal TRPM8+ endings ($dc_{\text{osm}}/da_w \approx -55.8\text{ Osm/kg}$), unified explicitly with the canonical **TRPV4 osmolarity corpus** (**Subsection 4.2.1b**, **Table 5B**, **Table 5 Row 7**): warm/hydrated keratinocyte & corneal epithelial TRPV4 builds the claudin-4/occludin SG2 seal ($S_{\text{SC}} \approx 99.8\%$) while neuronal TRPM8 reads out cool/dry physiological hyperosmolarity (`340–450 mOsm/kg`; direct TRPV4 exclusion `≤467 mOsm/kg` in Quallo et al., 2015), cleanly separating inflamed $\text{PGE}_2$/Src `607 mOsm/kg` hypertonic nociception (Alessandri-Haber et al., 2005), central OVLT glial hypotonic taurine inhibition vs. $\Delta\text{N-TRPV1}$ (Ciura et al., 2011, 2018), and hepatic portal `~15 mOsm` hypoosmotic vasoconstriction (Lechner et al., 2011) via `HC-067047`/`GSK2193874` and *Trpv4* vs. *Trpm8* knockout controls (**Table 10**, #3–#4).
+- **Full 7-paradigm dialectical rebuttals, 6-ODE rival benchmarks & empirical OpenMM/PROPKA $\text{p}K_a$ electrostatics:** Complete dialectical steelmanning and quantitative rebuttals of the seven rival paradigms (**Tables 5 & 5B**, **Figure 7**), plus empirical `PDBFixer` + **OpenMM 8.1** Amber14/OBC2 + **PROPKA 3.5** $\text{p}K_a$ and tetrameric Wyman proton-linkage analysis across **11 experimental cryo-EM TRPM8 conformations** (`8BDC`, `9P8Y`, `9ZCU`, `9ZF0`, `9PB5`, `9ZCV`, `9VJN`, `8E4L`, `9VJR`, `9VJQ`, `9VNA`) and **human TMBIM5** (`AF-Q9H3K2`) (**Figure 8**, **Tables 6–7**)—showing `His667` upshifts to $\text{p}K_a = 7.05$ in desensitized TRPM8 (matching $\text{pH}_{1/2} = 7.13$), menthol depresses `His845` $\text{p}K_a$ to `3.22–4.23`, and `TMBIM5 Asp294–Asp325` splits into a $\text{p}K_a = 4.84 / 9.60$ carboxyl proton cannon.
 - **Pooled `n = 3` Explicit-Water All-Atom GPU MD (`Suites M8A–M8C`, `48 / 48` Trajectories = `479.5 ns`, `4,628,296` Cumulative Solvated Atoms; v2.10):** Independent-seed (`n = 3`) hardening across all 16 conditions (**Figures 9–11**, **Fig. S Audit**, **Tables 8–9**, [`docs/07_explicit_water_md_480ns_n3_atlas.md`](docs/07_explicit_water_md_480ns_n3_atlas.md)) confirms at true `n = 3` Welch *t*-tests / ANOVA:
   - **TMBIM5 Proton-Cannon (`M8C`, `120 ns`):** One-way ANOVA $F(3,8) = 103.73,\ p = 9.62 \times 10^{-7}$ (`Armed ASH325⁰` `2.630 ± 0.004 Å` [100%] → `Ca²⁺`-discharged `3.146 ± 0.060 Å` [`Ca²⁺–O = 2.321 ± 0.0001 Å` in `3/3` seeds, $p = 0.0130$] → Deprot No-$\text{Ca}^{2+}$ control `5.226 ± 0.255 Å` [$p = 0.00951$] → `D294R/D325R` kill-switch `6.569 ± 0.247 Å` [$p = 0.00390$]).
   - **TRPM8 Sensor 1 `His667–Gln992` Acid Clamp (`9ZF0`, `15 °C`):** `pH 7.4 → 6.8` snaps `His667–Gln992` by `−1.157 Å` (`4.204 → 3.047 Å`, `n = 3` $p = 0.0200$; occupancy `52.4% → 91.8%`, $p = 0.0192$) and damps `TRP`-helix `RMSF` `−11.6%` in `3/3` seeds (`H667Q` reopens `+0.887 Å`, 15-blk $p = 0.00366$, `TRP +34.3%`).
@@ -33,16 +33,16 @@ Built around a **100% independent, reproducible Human-Behavior-First → Molecul
 
 ```text
 trpm8-osmo-cold/
-├── index.html                                           # v2.10 Portal: 20-Preset ODE Cockpit, Teff,M8 Calc, Inline Figures Reader & Figs 1–15 + Fig. S
-├── README.md                                            # Complete v2.10 project overview & reproducibility guide
+├── index.html                                           # v2.11 Portal: 20-Preset ODE Cockpit, Teff,M8 Calc, Inline Figures Reader & Figs 1–15 + Fig. S
+├── README.md                                            # Complete v2.11 project overview & reproducibility guide
 ├── assets/
-│   ├── TRPM8_Electro_Metabolic_Oscillator_Typeset_Yorek.pdf    # Latest v2.10 XeLaTeX Typeset Edition (77 pp, Inline Figs 1–15, 271 refs)
+│   ├── TRPM8_Electro_Metabolic_Oscillator_Typeset_Yorek.pdf    # Latest v2.11 XeLaTeX Typeset Edition (84 pp, Inline Figs 1–15, 296 refs)
 │   ├── TRPM8_TMBIM5_ExplicitWater_480ns_n3_Executive_Deck.pptx # 10-slide Executive Summary Deck (480 ns n = 3 hardening)
 │   ├── trpm8_inline_manuscript.json                            # Structured JSON powering the browser Inline Figures tab
 │   └── TRPM8_Electro_Metabolic_Oscillator_Preprint_Yorek.pdf   # Legacy v2.8 end-figures archive PDF (93 pp)
 ├── docs/
-│   ├── manuscript_biorxiv_v2.md                         # Canonical v2.10 manuscript (15 Figs, 15 Tables, Appendix A, 271 refs)
-│   ├── trpm8_typeset.tex                                # Generated XeLaTeX source for the 77-pp Typeset Edition
+│   ├── manuscript_biorxiv_v2.md                         # Canonical v2.11 manuscript (15 Figs, Tables 1–15 + 5B, Appendix A, 296 refs)
+│   ├── trpm8_typeset.tex                                # Generated XeLaTeX source for the 84-pp Typeset Edition
 │   ├── MASTER_RESULTS_INDEX.md                          # Complete local/repo master results index (Suites M8A–M8D + Vina + 3D)
 │   ├── 07_explicit_water_md_480ns_n3_atlas.md           # Full 48-job (479.5 ns, n = 3) explicit-water MD analysis atlas
 │   ├── 08_suite_m8d_llps_plan_and_matrix_atlas.md       # CALVADOS-2 pH 7.30->6.88 analytical matrices & Suite M8D design atlas

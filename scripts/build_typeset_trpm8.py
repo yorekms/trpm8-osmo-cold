@@ -141,6 +141,7 @@ TABLE_LAYOUTS = {
     3:  (False, [0.27, 0.08, 0.13, 0.11, 0.09, 0.32], 7.4, 9.4, 4.0, True),
     4:  (True,  [0.18, 0.14, 0.07, 0.09, 0.08, 0.08, 0.07, 0.29], 7.8, 9.9, 4.2, False),
     5:  (False, [0.04, 0.17, 0.21, 0.28, 0.30], 7.2, 9.2, 4.0, True),
+    "5B": (True, [0.16, 0.30, 0.28, 0.26], 7.5, 9.6, 4.0, True),
     6:  (True,  [0.11, 0.16, 0.07, 0.10, 0.11, 0.07, 0.10, 0.28], 7.5, 9.5, 3.8, True),
     7:  (False, [0.18, 0.21, 0.08, 0.09, 0.09, 0.09, 0.26], 7.2, 9.2, 3.8, False),
     8:  (True,  [0.17, 0.11, 0.05, 0.08, 0.11, 0.08, 0.13, 0.27], 7.0, 8.9, 3.2, True),
@@ -235,6 +236,8 @@ def md_inline_to_tex(text: str, link_xrefs: bool = True, is_ref: bool = False) -
             "⁸": r"\textsuperscript{8}",
             "⁺": r"\textsuperscript{+}",
             "⁻": r"\textsuperscript{$-$}",
+            "₂": r"\textsubscript{2}",
+            "′": r"$'$",
             "–": "--",
             "—": "---",
         }
@@ -324,6 +327,8 @@ def md_inline_to_tex(text: str, link_xrefs: bool = True, is_ref: bool = False) -
             "⁸": r"\textsuperscript{8}",
             "⁺": r"\textsuperscript{+}",
             "⁻": r"\textsuperscript{$-$}",
+            "₂": r"\textsubscript{2}",
+            "′": r"$'$",
             "–": "--",
             "—": "---",
         }
@@ -337,7 +342,7 @@ def md_inline_to_tex(text: str, link_xrefs: bool = True, is_ref: bool = False) -
                 s,
             )
             s = re.sub(
-                r"\b(Tables?\s+)(1[0-5]|[1-9])\b",
+                r"\b(Tables?\s+)(1[0-5]|[1-9][A-Z]?)\b",
                 lambda m: f"\\hyperref[tab:{m.group(2)}]{{{m.group(1)}{m.group(2)}}}",
                 s,
             )
@@ -513,10 +518,11 @@ def parse_markdown(md_text: str) -> dict:
             i += 1
             continue
 
-        # Table block: **Table N.** Caption followed by markdown table
-        m_tc = re.match(r"^\*\*Table\s+(\d+)\.\*\*\s*(.*)$", s)
+        # Table block: **Table N.** (or **Table 5B.**) Caption followed by markdown table
+        m_tc = re.match(r"^\*\*Table\s+(\d+[A-Z]?)\.\*\*\s*(.*)$", s)
         if m_tc:
-            tnum = int(m_tc.group(1))
+            raw_tnum = m_tc.group(1)
+            tnum = int(raw_tnum) if raw_tnum.isdigit() else raw_tnum
             tcap = m_tc.group(2).strip()
             j = i + 1
             while j < n and not lines[j].strip():
