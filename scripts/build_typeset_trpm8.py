@@ -121,9 +121,9 @@ FIGURE_MAP = {
     14: {
         "file": "analysis/outputs/fig14_suite_m8d_empirical_26job_coacervate_and_epitope_md.png",
         "anchor_heading": "#### 4.4.3",
-        "max_h": "4.45in",
+        "max_h": "5.15in",
         "float_spec": "p",
-        "leg_fs": r"\fontsize{7.0pt}{8.9pt}\selectfont",
+        "leg_fs": r"\fontsize{6.8pt}{8.6pt}\selectfont",
     },
     15: {
         "file": "analysis/outputs/fig10_appalachian_teff_transect.png",
